@@ -1254,10 +1254,15 @@ const CONFIG = {
     facebook: null   // PENDENTE: endereço do Facebook
   },
 
-  // PENDENTE: lista oficial de bairros atendidos. Vazia = o site orienta consultar pelo WhatsApp.
+  // Lista oficial de bairros atendidos (enviada pela empresa). Vazia = o site orienta consultar pelo WhatsApp.
+  // illustrativeAreas: true mostra o selo "lista ilustrativa" ao lado do título.
   serviceAreasTitle: 'Bairros atendidos',
-  serviceAreas: [],
-  serviceAreaFallback: 'Consulte nossa equipe pelo WhatsApp para confirmar a entrega no seu endereço.',
+  serviceAreas: ['Monte Belo', 'Ilha de Santa Maria', 'Bento Ferreira', 'Jucutuquara', 'Nazareth', 'Jesus de Nazareth',
+                 'Forte São João', 'Consolação', 'Cruzamento', 'De Lourdes', 'Fradinhos', 'Gurigica', 'Horto', 'Romão',
+                 'Centro', 'Parque Moscoso', 'Santa Clara', 'Vila Rubim', 'Enseada do Suá', 'Praia do Suá',
+                 'Santa Helena', 'Santa Lúcia', 'Barro Vermelho'],
+  illustrativeAreas: false,
+  serviceAreaFallback: 'Não encontrou seu bairro? Consulte nossa equipe pelo WhatsApp.',
 
   // Depoimentos REAIS (com autorização). Vazio = mostra só a nota.
   // Ex.: { name: 'Nome do cliente', text: 'Texto da avaliação', stars: 5 }
@@ -1374,7 +1379,7 @@ const CONFIG = {
     list.innerHTML = C.serviceAreas.map((b) => `<li class="chip"><svg width="14" height="14"><use href="#i-pin-solid"/></svg>${esc(b)}</li>`).join('');
     list.hidden = false;
     $('[data-area-title]').textContent = C.serviceAreasTitle || 'Regiões próximas';
-    $('.area-list-title').classList.add('is-illus');
+    if (C.illustrativeAreas) $('.area-list-title').classList.add('is-illus');
     $('[data-area-fallback]').textContent = C.serviceAreaFallback;
   } else {
     $('[data-area-title]').textContent = 'Entregamos no seu bairro?';
