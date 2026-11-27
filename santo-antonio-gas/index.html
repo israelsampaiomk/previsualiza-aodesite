@@ -1124,6 +1124,8 @@ img{height:auto}
 @media(min-width:900px){.sa-how-top{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px}}
 .sa-how-photo{margin:0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-card)}
 .sa-how-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%}
+/* "Gás Consigaz" ao lado da logo também no celular */
+@media(min-width:360px) and (max-width:519px){.eg-partner{display:flex;padding-left:12px}}
 /* logo no cabeçalho (PNG/WebP sem fundo) */
 .sa-logo img{height:64px;width:auto;filter:drop-shadow(0 4px 10px rgb(0 0 0/.25))}
 @media(max-width:767px){.sa-logo img{height:54px}}
@@ -1219,6 +1221,7 @@ img{height:auto}
   <div class="container">
     <div class="brand">
       <a href="#inicio" class="eg-brand sa-logo" aria-label="Santo Antônio Gás — voltar ao início"><img src="img/logo.webp" alt="Santo Antônio Gás" width="300" height="240"></a>
+      <span class="eg-partner"><small>Gás</small>Consigaz</span>
     </div>
     <nav class="nav" aria-label="Navegação principal">
       <ul>
