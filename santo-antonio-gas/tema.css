@@ -1,0 +1,36 @@
+/* =================================================================
+   TEMA — SANTO ANTÔNIO GÁS
+   Cores e fontes do site. Troque os valores aqui e o site todo muda.
+   (Dados da empresa ficam em dados.js; estrutura em index.html.)
+   ================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap');
+
+:root{
+  /* Cores principais */
+  --cor-primaria:#1E46C2;        /* azul cobalto (botões, links, destaques) */
+  --cor-primaria-escura:#142F86; /* sombra dos botões / hover */
+  --cor-primaria-suave:#E9EEFB;  /* fundos de apoio */
+  --cor-destaque:#E43A2C;        /* vermelho (detalhes da marca) */
+  --cor-destaque-suave:#FDECEA;
+  --cor-ouro:#F2B233;            /* estrelas e pequenos detalhes */
+
+  /* Neutros */
+  --cor-tinta:#101B3F;           /* texto principal e rodapé */
+  --cor-texto-2:#4A5372;         /* texto secundário */
+  --cor-fundo:#FBF8F2;           /* fundo creme do site */
+  --cor-superficie:#FFFFFF;      /* cartões */
+  --cor-linha:#E6E1D5;           /* bordas */
+
+  /* WhatsApp */
+  --cor-whats:#1A9E4B;
+  --cor-whats-escura:#127436;
+
+  /* Fontes */
+  --fonte-titulo:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fonte-texto:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* Formas */
+  --raio-cartao:20px;
+  --raio-botao:14px;
+  --raio-foto:28px;
+}
