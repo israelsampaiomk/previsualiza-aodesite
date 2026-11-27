@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Ilha Gás | Distribuidora de Gás e Água em Vitória - ES</title>
-<meta name="description" content="Peça gás de cozinha e água mineral na Ilha Gás, em Monte Belo, Vitória - ES. Há três décadas com você. Fale com nossa equipe pelo WhatsApp.">
+<meta name="description" content="Peça gás de cozinha e galão de água na Ilha Gás, em Monte Belo, Vitória - ES. Há três décadas com você. Fale com nossa equipe pelo WhatsApp.">
 <meta name="theme-color" content="#171717">
 <meta name="color-scheme" content="light">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, nofollow">
 <!-- PENDENTE: com o domínio definido, adicionar <link rel="canonical">, og:url e og:image com URL absoluta. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Ilha Gás">
 <meta property="og:title" content="Ilha Gás | Distribuidora de Gás e Água em Vitória - ES">
-<meta property="og:description" content="Peça gás de cozinha e água mineral na Ilha Gás, em Monte Belo, Vitória - ES. Há três décadas com você. Fale com nossa equipe pelo WhatsApp.">
+<meta property="og:description" content="Peça gás de cozinha e galão de água na Ilha Gás, em Monte Belo, Vitória - ES. Há três décadas com você. Fale com nossa equipe pelo WhatsApp.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -27,7 +27,7 @@
   "@type": "LocalBusiness",
   "name": "Ilha Gás",
   "slogan": "Há três décadas com você",
-  "description": "Distribuidora de gás de cozinha (botijão) e água mineral (galão) em Monte Belo, Vitória - ES.",
+  "description": "Distribuidora de gás de cozinha (botijão) e galão de água em Monte Belo, Vitória - ES.",
   "telephone": ["+55-27-3233-6722", "+55-27-99932-1582"],
   "address": {
     "@type": "PostalAddress",
@@ -359,7 +359,7 @@ body.menu-open{overflow:hidden}
    ================================================================ */
 .about{background:var(--mist);overflow:hidden}
 .about-grid{display:grid;gap:36px;align-items:center}
-@media(min-width:1100px){.about-grid{grid-template-columns:1fr 1.05fr 380px;gap:40px}}
+@media(min-width:1100px){.about-grid{grid-template-columns:1fr 380px;gap:56px}}
 .about-photo{position:relative;isolation:isolate;max-width:560px}
 .about-photo .pic{overflow:hidden;border-radius:26px;aspect-ratio:560/513}
 .about-photo img{width:100%;height:100%;object-fit:cover}
@@ -784,7 +784,7 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
    ================================================================ */
 .pay{background:var(--brand-soft)}
 .pay-grid{display:grid;gap:32px;align-items:center;max-width:1040px}
-@media(min-width:900px){.pay-grid{grid-template-columns:1fr 330px;gap:64px}}
+@media(min-width:900px){.pay-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pay h2{font-size:clamp(2rem,4vw,2.6rem);font-weight:900;letter-spacing:-.03em}
 .pay h2 .hl{color:var(--brand)}
 .pay-sub{margin-top:10px;font-size:1.1rem;color:rgb(23 23 23/.72)}
@@ -794,9 +794,26 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
 .pay-list li>span:last-child{font-size:.9rem;color:rgb(23 23 23/.65);line-height:1.4}
 .pay-list strong{display:block;font-family:var(--font-display);font-weight:800;font-size:1.02rem;line-height:1.25;color:var(--ink)}
 .pay .btn{margin-top:22px}
-.pay-media{margin:0;justify-self:center;width:min(100%,330px)}
-.pay-media img{width:100%;height:auto;border-radius:24px;box-shadow:var(--shadow-hover)}
-@media(max-width:767px){.pay-media{width:min(80%,290px)}.pay .btn{width:100%}}
+@media(max-width:767px){.pay .btn{width:100%}}
+
+/* ================================================================
+   TOPO NO CELULAR — título em ~3 linhas e fachada visível abaixo do botão
+   ================================================================ */
+@media(max-width:767px){
+  .hero-inner{padding-block:22px 0}
+  .hero h1{font-size:clamp(1.55rem,8.3vw,2.05rem);line-height:1.08}
+  .hero h1 .l1,.hero h1 .l2{display:inline}
+  .hero h1 .l1::after{content:" "}
+  .swoosh{width:120px;margin-top:6px}
+  .hero-text{margin-top:10px;font-size:.96rem;line-height:1.5}
+  .hero-actions{margin-top:16px;gap:8px}
+  .hero-cta{padding:14px 18px;font-size:1rem}
+  .hero-photo{position:relative;inset:auto;height:208px;margin:14px -20px 0;z-index:0}
+  /* altura da foto acompanha a altura da tela para os diferenciais ficarem acima do botão flutuante */
+  .hero-photo{height:clamp(150px,calc(100svh - 586px),208px)}
+  .hero-photo .pic img{object-position:68% 42%}
+  .hero-photo::after{background:linear-gradient(180deg,var(--ink) 0%,rgb(23 23 23/.25) 30%,rgb(23 23 23/0) 55%)}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -937,7 +954,7 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
   <div class="container">
     <div class="sec-head rv">
       <h2 class="sec-title" id="produtos-title"><span>Nossos <span class="hl">Produtos</span></span></h2>
-      <p class="sec-sub">Gás de cozinha e água mineral com entrega para sua casa ou seu negócio.</p>
+      <p class="sec-sub">Gás de cozinha e galão de água com entrega para sua casa ou seu negócio.</p>
     </div>
     <div class="carousel rv" data-carousel>
       <button class="carousel-btn side prev" type="button" data-prev aria-label="Produto anterior"><svg width="20" height="20"><use href="#i-left"/></svg></button>
@@ -1030,16 +1047,12 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
       </ul>
       <a class="btn btn-whats btn-md" data-wa="payment" target="_blank" rel="noopener" href="https://wa.link/l08bms"><svg width="20" height="20"><use href="#i-whats"/></svg>Tirar dúvidas pelo WhatsApp</a>
     </div>
-    <figure class="pay-media rv" style="--d:80ms"><img src="img/formas-de-pagamento.jpg" alt="Formas de pagamento da Ilha Gás: cartão de débito ou crédito (Master, Visa e Elo), Pix e PicPay" width="480" height="854" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 
 <!-- 08/09 · SOBRE + LOCALIZAÇÃO -->
 <section class="section about" id="sobre" aria-labelledby="sobre-title">
   <div class="container about-grid">
-    <div class="about-photo rv">
-      <div class="pic"><img src="img/fachada.webp" alt="Fachada da Ilha Gás em Monte Belo, Vitória - ES" width="1600" height="759" loading="lazy" decoding="async"></div>
-    </div>
     <div class="about-copy rv" style="--d:60ms">
       <h2 id="sobre-title">Sobre a <span class="hl">Ilha Gás</span></h2>
       <p class="about-lead">Distribuidora de <strong>gás e água</strong> em Monte Belo, Vitória – ES. <strong>Há três décadas com você</strong>, levando botijão de gás e galão de água até a sua casa ou o seu negócio.</p>
@@ -1161,10 +1174,9 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
 <dialog class="modal" id="sobre-modal" aria-labelledby="sm-title">
   <div class="modal-head"><h2 id="sm-title">Sobre a Ilha Gás</h2><button class="modal-close" type="button" data-close aria-label="Fechar"><svg width="18" height="18"><use href="#i-x"/></svg></button></div>
   <div class="modal-body">
-    <img data-copy-from="hero" alt="Fachada da Ilha Gás em Monte Belo, Vitória - ES" loading="lazy">
     <h3>Quem somos</h3>
     <p data-bind="description">Distribuidora de gás e água em Monte Belo, Vitória - ES. Há três décadas com você.</p>
-    <p>Levamos botijão de gás de cozinha e galão de água mineral até a sua casa ou o seu negócio, com pedido simples pelo WhatsApp ou telefone.</p>
+    <p>Levamos botijão de gás de cozinha e galão de água até a sua casa ou o seu negócio, com pedido simples pelo WhatsApp ou telefone.</p>
     <h3>Formas de pagamento</h3>
     <p>Cartão de débito ou crédito (Master, Visa e Elo), Pix e PicPay.</p>
     <h3>Visite a nossa loja</h3>
@@ -1291,9 +1303,9 @@ const CONFIG = {
       image: 'img/produto-botijao-p13.webp', illustrative: true
     },
     {
-      eyebrow: 'Água mineral em Vitória', name: 'Galão de Água Mineral', tag: 'Galão de água',
+      eyebrow: 'Galão de água em Vitória', name: 'Galão de Água', tag: 'Galão de água',
       description: 'Hidratação prática para casa, escritório ou comércio, com entrega no seu endereço.',
-      details: ['Galão de água mineral para bebedouros.', 'Ideal para casa, escritório e comércio.', 'Peça junto com o seu gás e receba tudo de uma vez.'],
+      details: ['Galão de água para bebedouros.', 'Ideal para casa, escritório e comércio.', 'Peça junto com o seu gás e receba tudo de uma vez.'],
       image: 'img/produto-galao-agua.webp', illustrative: true
     }
   ]
@@ -1337,8 +1349,6 @@ const CONFIG = {
   $$('[data-href="mapsShare"]').forEach((el) => { el.href = C.maps.shareUrl; });
   $$('[data-href="mapsPlace"]').forEach((el) => { el.href = C.maps.placeUrl; });
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
-  const heroImg = $('.hero-photo img');
-  $$('[data-copy-from="hero"]').forEach((el) => { el.src = heroImg.src; });
 
   /* ---------- Aberto agora ---------- */
   const toMin = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };

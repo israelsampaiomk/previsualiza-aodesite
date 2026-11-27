@@ -10,8 +10,7 @@ Substitua o arquivo em `img/` mantendo **o mesmo nome** — não é preciso mexe
 | Arquivo | Onde aparece | Sugestão |
 | --- | --- | --- |
 | `img/logo.png` | cabeçalho e rodapé | PNG com fundo transparente ou branco, ~700 px de largura |
-| `img/fachada.webp` | topo do site, "Sobre" e janela "Saiba mais" | foto horizontal, ~1600 px de largura |
-| `img/formas-de-pagamento.jpg` | seção "Formas de pagamento" | post vertical (9:16) |
+| `img/fachada.webp` | topo do site | foto horizontal, ~1600 px de largura |
 | `img/produto-botijao-p13.webp`, `img/produto-galao-agua.webp` | vitrine de produtos (imagens ilustrativas) | fundo transparente |
 | `img/favicon.png`, `img/apple-touch-icon.png` | ícone da aba / atalho no celular | quadrado, 64 px e 180 px |
 
