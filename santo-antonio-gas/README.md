@@ -19,6 +19,7 @@ Substitua o arquivo em `img/` mantendo **o mesmo nome**. Cada imagem aparece uma
 | `img/logo.webp` | cabeçalho (logo sem fundo, ~300 px de largura) |
 | `img/fachada.webp` | cartão de foto do topo |
 | `img/gas-do-povo.webp` | seção "Gás do Povo" |
+| `img/entregador.webp` | seção "Como pedir" |
 | `img/equipe.webp` | seção "Sobre nós" |
 | `img/favicon.svg`, `img/apple-touch-icon.png` | ícone da aba / atalho no celular |
 
