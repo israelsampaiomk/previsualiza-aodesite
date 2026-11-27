@@ -6,6 +6,8 @@ e tem **seu próprio projeto na Vercel**, com o nome do cliente.
 | Pasta | Projeto na Vercel | Link público |
 |---|---|---|
 | `bessa-gas/` | `bessa-gas` | https://bessa-gas.vercel.app |
+| `ilha-gas/` | `ilha-gas` | https://ilha-gas.vercel.app |
+| `ernando-gas/` | `ernando-gas` | https://ernando-gas.vercel.app |
 
 ## Como adicionar um novo site
 
