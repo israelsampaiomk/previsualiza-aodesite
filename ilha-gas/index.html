@@ -816,6 +816,18 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
   .hero::after{bottom:-122px}
   .hero-photo::after{background:linear-gradient(180deg,var(--ink) 0%,rgb(23 23 23/.82) 6%,rgb(23 23 23/.5) 13%,rgb(23 23 23/.22) 21%,rgb(23 23 23/.06) 29%,rgb(23 23 23/0) 36%)}
   .benefits{margin-top:-18px}
+
+  /* WhatsApp flutuante: pílula menor, centralizada embaixo (como no computador) */
+  .float-whats{left:50%;right:auto;transform:translateX(-50%);width:auto;height:auto;padding:9px 18px 9px 11px;gap:9px;border-radius:999px;border-width:2px;font-size:.88rem}
+  .float-whats:active{transform:translateX(-50%) scale(.97)}
+  .float-whats .long{display:inline}
+  .float-whats .ic{flex-shrink:0}
+  .float-whats .ic svg{width:20px;height:20px}
+  .float-whats .ic::after{inset:-5px}
+}
+@media(max-width:374px){
+  .float-whats .long{display:none}
+  .float-whats .short{display:inline}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
