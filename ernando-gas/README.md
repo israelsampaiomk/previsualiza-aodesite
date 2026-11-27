@@ -6,7 +6,6 @@ Dados comerciais (telefone, WhatsApp, horários, produtos, links) ficam no bloco
 ## Pendências (dados ainda não informados)
 
 - Horário de funcionamento (`hours` e `hoursSummary` no `CONFIG`). Enquanto estiver vazio, o site mostra "Consulte o horário pelo WhatsApp" e não exibe "aberto/fechado agora".
-- Lista de bairros atendidos (`serviceAreas`). Vazia = o site orienta consultar pelo WhatsApp.
 - Outro telefone, se houver (`phones.secondary`).
 
 ## Trocar imagens
