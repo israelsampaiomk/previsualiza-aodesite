@@ -1132,26 +1132,18 @@ img{height:auto}
 /* sobre: foto da equipe */
 .sa-about-photo{margin:0 0 22px;border-radius:24px;overflow:hidden}
 .sa-about-photo img{width:100%;aspect-ratio:16/9;object-fit:cover}
-/* WhatsApp fixo sem cobrir conteúdo:
-   - telas de 1440px ou mais: botão redondo na margem lateral, fora da coluna de conteúdo;
-   - telas menores: barra própria no pé da tela, com espaço reservado no fim da página.
-   Some enquanto o botão do topo ou o rodapé estão visíveis. */
-:root{--bar-h:0px}
-@media(max-width:1439px){:root{--bar-h:60px}}
+/* Mensagem flutuante "Peça seu gás pelo WhatsApp": barra no pé da tela em todas as larguras.
+   O fim da página tem espaço reservado (--bar-h) para ela não cobrir nada, e ela some quando o rodapé aparece. */
+:root{--bar-h:60px}
 .footer{padding-bottom:calc(28px + var(--bar-h) + env(safe-area-inset-bottom))}
-.float-whats{position:fixed;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--whats);color:#fff;font-family:var(--font-display);font-weight:800;transition:transform 260ms var(--ease-out),opacity 200ms ease,visibility 0s}
-.float-whats.is-hidden{opacity:0;visibility:hidden;transition:transform 260ms var(--ease-out),opacity 200ms ease,visibility 0s 260ms}
+.float-whats{position:fixed;z-index:60;left:0;right:0;bottom:0;height:calc(var(--bar-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:12px;background:var(--whats);color:#fff;font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:.01em;box-shadow:0 -10px 24px -12px rgb(2 20 40/.45);transition:transform 260ms var(--ease-out),opacity 200ms ease,visibility 0s}
+.float-whats .ic{position:relative;display:grid;place-items:center}
+.float-whats .ic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgb(255 255 255/.55);animation:ring 2.6s var(--ease-out) infinite}
+.float-whats svg{width:24px;height:24px}
+.float-whats.is-hidden{opacity:0;visibility:hidden;transform:translateY(100%);transition:transform 260ms var(--ease-out),opacity 200ms ease,visibility 0s 260ms}
 @media(hover:hover) and (pointer:fine){.float-whats:hover{background:var(--whats-dark)}}
-@media(min-width:1440px){
-  .float-whats{right:24px;bottom:24px;width:62px;height:62px;border-radius:50%;border:3px solid #fff;box-shadow:0 16px 34px -10px rgb(220 62 49/.7)}
-  .float-whats .txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-  .float-whats svg{width:30px;height:30px}
-  .float-whats.is-hidden{transform:translateY(16px)}
-}
-@media(max-width:1439px){
-  .float-whats{left:0;right:0;bottom:0;height:calc(var(--bar-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);font-size:1.02rem;box-shadow:0 -10px 24px -12px rgb(2 20 40/.45)}
-  .float-whats.is-hidden{transform:translateY(100%)}
-}
+@media(max-width:359px){.float-whats{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.float-whats .ic::after{animation:none}}
 @media(prefers-reduced-motion:reduce){.float-whats{transition:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -1506,8 +1498,8 @@ img{height:auto}
   </div>
 </footer>
 
-<a class="float-whats is-hidden" data-wa="floating" data-float target="_blank" rel="noopener" href="https://wa.me/5527996021102" aria-label="Pedir gás pelo WhatsApp">
-  <svg width="24" height="24" aria-hidden="true"><use href="#i-whats"/></svg><span class="txt">Pedir gás pelo WhatsApp</span>
+<a class="float-whats" data-wa="floating" data-float target="_blank" rel="noopener" href="https://wa.me/5527996021102">
+  <span class="ic" aria-hidden="true"><svg width="24" height="24"><use href="#i-whats"/></svg></span><span class="txt">Peça seu gás pelo WhatsApp</span>
 </a>
 
 <!-- MODAL: PRODUTO (preenchido pelo script) -->
@@ -1839,9 +1831,8 @@ const CONFIG = window.CONFIG;
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     $$('.rv').forEach((el) => io.observe(el));
 
-    const floatBtn = $('[data-float]'), watch = { hero: true, footer: false };
-    const syncFloat = () => floatBtn.classList.toggle('is-hidden', watch.hero || watch.footer);
-    new IntersectionObserver(([en]) => { watch.hero = en.isIntersecting; syncFloat(); }).observe($('[data-hero-cta]'));
+    const floatBtn = $('[data-float]'), watch = { footer: false };
+    const syncFloat = () => floatBtn.classList.toggle('is-hidden', watch.footer);
     new IntersectionObserver(([en]) => { watch.footer = en.isIntersecting; syncFloat(); }).observe($('.footer'));
 
     const mapIO = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { loadMap(); mapIO.disconnect(); } }, { rootMargin: '400px 0px' });
