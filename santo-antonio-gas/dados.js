@@ -21,7 +21,7 @@ window.CONFIG = {
     main: { display: '(27) 99602-1102', e164: '+5527996021102' },
     secondary: null
   },
-  // PENDENTE: confirmar com o cliente que este número também é o WhatsApp.
+  // WhatsApp confirmado pelo cliente: wa.me/5527996021102
   // link: atalho próprio (ex.: wa.link). Com link: null, os botões usam wa.me com as mensagens abaixo.
   whatsapp: { number: '5527996021102', display: '(27) 99602-1102', link: null },
 
@@ -47,9 +47,13 @@ window.CONFIG = {
 
   // Lista oficial de bairros atendidos. Vazia = o site orienta consultar pelo WhatsApp.
   serviceAreasTitle: 'Bairros atendidos',
-  serviceAreas: [],   // PENDENTE: bairros onde a empresa entrega
+  // Lista enviada pelo cliente.
+  serviceAreas: ['Santo Antônio', 'Ariovaldo Favalessa', 'Alagoano', 'Bela Vista', 'Caratoíra', 'Do Cabral',
+                 'Do Quadro', 'Estrelinha', 'Grande Vitória', 'Inhanguetá', 'Mário Cypreste', 'Santa Tereza',
+                 'Universitário', 'Parque Moscoso', 'Do Moscoso', 'Fonte Grande', 'Ilha do Príncipe', 'Piedade',
+                 'Santa Clara', 'Vila Rubim', 'Centro'],
   illustrativeAreas: false,
-  serviceAreaFallback: 'Mande seu endereço pelo WhatsApp e a equipe confirma se a entrega chega até você.',
+  serviceAreaFallback: 'Não achou seu bairro? Mande o endereço pelo WhatsApp e a equipe confirma.',
 
   // Depoimentos REAIS, com autorização do cliente. Vazio = mostra só a nota do Google.
   reviews: [],
@@ -77,13 +81,13 @@ window.CONFIG = {
       image: null, illustrative: false
     },
     {
-      eyebrow: 'Para comércios', name: 'Cilindro P45', tag: 'GLP 45 kg',   // PENDENTE: confirmar se a revenda trabalha com P45
+      eyebrow: 'Para comércios', name: 'Cilindro P45', tag: 'GLP 45 kg',
       description: 'Cilindro maior para restaurantes, lanchonetes e condomínios. Consulte a disponibilidade.',
       details: ['Indicado para cozinhas comerciais e centrais de gás.', 'Cilindro de 45 kg de GLP.', 'Precisa de instalação feita conforme as normas técnicas.'],
       image: null, illustrative: false
     },
     {
-      eyebrow: 'Instalação segura', name: 'Mangueira e regulador', tag: 'Acessórios',   // PENDENTE: confirmar se a revenda vende acessórios
+      eyebrow: 'Instalação segura', name: 'Mangueira e regulador', tag: 'Acessórios',
       description: 'Peças para ligar o botijão ao fogão. Troque quando estiverem vencidas ou ressecadas.',
       details: ['Confira a validade impressa na mangueira.', 'Prefira peças com selo do Inmetro.', 'Pergunte à equipe qual modelo serve no seu fogão.'],
       image: null, illustrative: false

@@ -8,15 +8,15 @@ Revenda de gás de cozinha em Santo Antônio, Vitória - ES. Visual no modelo do
 | `dados.js` | informações da empresa: telefone/WhatsApp, horários, nota no Google, links, produtos, mensagens |
 | `tema.css` | cores e fontes |
 
-Itens marcados com `PENDENTE` em `dados.js` aguardam confirmação do cliente (WhatsApp, bairros atendidos, P45 e acessórios).
 A prévia tem `noindex` (o Google não indexa). Retire a linha `<meta name="robots" ...>` do `index.html` quando o site for para o domínio definitivo.
 
 ## Trocar imagens
 
-Substitua o arquivo em `img/` mantendo **o mesmo nome**. Cada imagem aparece uma única vez no site. O nome da loja no cabeçalho e no rodapé é texto (sem arquivo de logo).
+Substitua o arquivo em `img/` mantendo **o mesmo nome**. Cada imagem aparece uma única vez no site. No rodapé o nome da loja é escrito em texto.
 
 | Arquivo | Onde aparece |
 | --- | --- |
+| `img/logo.webp` | cabeçalho (logo sem fundo, ~300 px de largura) |
 | `img/fachada.webp` | cartão de foto do topo |
 | `img/entregador.webp` | seção "Gás do Povo" |
 | `img/equipe.webp` | seção "Sobre nós" |
