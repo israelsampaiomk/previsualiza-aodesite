@@ -18,6 +18,7 @@ Substitua o arquivo em `img/` mantendo **o mesmo nome** — não é preciso mexe
 | `img/mascote-ernando.webp` | primeira dobra (mascotes) | PNG/WebP com fundo transparente |
 | `img/produto-cilindro-p20.webp` | vitrine (P20) | fundo transparente |
 | `img/produto-cilindro-p45.webp` | vitrine (P45) | fundo transparente |
+| `img/produto-agua-mineral-20l.webp`, `img/produto-kit-regulador.webp` | vitrine (água mineral 20 L e kit regulador) | fundo transparente |
 | `img/gas-do-povo.webp` | seção Gás do Povo | banner oficial do programa |
 | `img/favicon.png`, `img/apple-touch-icon.png` | ícone da aba / atalho no celular | quadrado, 64 px e 180 px |
 
