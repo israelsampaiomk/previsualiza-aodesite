@@ -11,7 +11,7 @@ Substitua o arquivo em `img/` mantendo **o mesmo nome** — não é preciso mexe
 | --- | --- | --- |
 | `img/logo.png` | cabeçalho e rodapé | PNG com fundo transparente ou branco, ~700 px de largura |
 | `img/fachada.webp` | topo do site | foto horizontal, ~1600 px de largura |
-| `img/produto-botijao-p13.webp`, `img/produto-galao-agua.webp` | vitrine de produtos (imagens ilustrativas) | fundo transparente |
+| `img/produto-botijao-p13.webp`, `img/produto-cilindro-p20.webp`, `img/produto-cilindro-p45.webp`, `img/produto-galao-agua.webp`, `img/produto-mangueira-regulador.webp` | vitrine de produtos (imagens ilustrativas) | fundo transparente |
 | `img/favicon.png`, `img/apple-touch-icon.png` | ícone da aba / atalho no celular | quadrado, 64 px e 180 px |
 
 Se o novo arquivo tiver outra extensão (por exemplo `logo.webp`), troque o nome também no `index.html` (procure por `img/logo.png`).

@@ -810,9 +810,12 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
   .hero-cta{padding:14px 18px;font-size:1rem}
   .hero-photo{position:relative;inset:auto;height:208px;margin:14px -20px 0;z-index:0}
   /* altura da foto acompanha a altura da tela para os diferenciais ficarem acima do botão flutuante */
-  .hero-photo{height:clamp(150px,calc(100svh - 586px),208px)}
-  .hero-photo .pic img{object-position:68% 42%}
-  .hero-photo::after{background:linear-gradient(180deg,var(--ink) 0%,rgb(23 23 23/.25) 30%,rgb(23 23 23/0) 55%)}
+  /* faixa com a mesma proporção da foto: a fachada aparece inteira; os diferenciais sobrepõem só a calçada */
+  .hero-photo{height:calc(100vw * 864 / 1580);margin-top:0}
+  .hero-photo .pic img{object-position:100% 100%}
+  .hero::after{bottom:-122px}
+  .hero-photo::after{background:linear-gradient(180deg,var(--ink) 0%,rgb(23 23 23/.82) 6%,rgb(23 23 23/.5) 13%,rgb(23 23 23/.22) 21%,rgb(23 23 23/.06) 29%,rgb(23 23 23/0) 36%)}
+  .benefits{margin-top:-18px}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -954,7 +957,7 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
   <div class="container">
     <div class="sec-head rv">
       <h2 class="sec-title" id="produtos-title"><span>Nossos <span class="hl">Produtos</span></span></h2>
-      <p class="sec-sub">Gás de cozinha e galão de água com entrega para sua casa ou seu negócio.</p>
+      <p class="sec-sub">Gás, galão de água e acessórios com entrega para sua casa ou seu negócio.</p>
     </div>
     <div class="carousel rv" data-carousel>
       <button class="carousel-btn side prev" type="button" data-prev aria-label="Produto anterior"><svg width="20" height="20"><use href="#i-left"/></svg></button>
@@ -1303,10 +1306,28 @@ const CONFIG = {
       image: 'img/produto-botijao-p13.webp', illustrative: true
     },
     {
+      eyebrow: 'Gás para empilhadeiras', name: 'Cilindro de Gás P20', tag: 'GLP 20 kg',
+      description: 'Cilindro de 20 kg indicado para empilhadeiras e operações que pedem praticidade e segurança.',
+      details: ['Indicado para empilhadeiras em galpões, depósitos e indústrias.', 'Gás liquefeito de petróleo (GLP) em cilindro de 20 kg.', 'Consulte nossa equipe sobre fornecimento recorrente.'],
+      image: 'img/produto-cilindro-p20.webp', illustrative: true
+    },
+    {
+      eyebrow: 'Gás P45 em Vitória', name: 'Cilindro de Gás P45', tag: 'GLP 45 kg',
+      description: 'A melhor escolha para empresas e indústrias que precisam de abastecimento contínuo.',
+      details: ['Indicado para restaurantes, padarias, condomínios e indústrias.', 'Gás liquefeito de petróleo (GLP) em cilindro de 45 kg.', 'A instalação deve seguir as normas de segurança para centrais de gás.'],
+      image: 'img/produto-cilindro-p45.webp', illustrative: true
+    },
+    {
       eyebrow: 'Galão de água em Vitória', name: 'Galão de Água', tag: 'Galão de água',
       description: 'Hidratação prática para casa, escritório ou comércio, com entrega no seu endereço.',
       details: ['Galão de água para bebedouros.', 'Ideal para casa, escritório e comércio.', 'Peça junto com o seu gás e receba tudo de uma vez.'],
       image: 'img/produto-galao-agua.webp', illustrative: true
+    },
+    {
+      eyebrow: 'Acessórios de segurança', name: 'Mangueira e Regulador de Gás', tag: 'Instalação segura',
+      description: 'Itens essenciais para instalar o botijão com segurança. Troque sempre que estiverem vencidos ou danificados.',
+      details: ['Confira a data de validade impressa na mangueira.', 'Prefira mangueira e regulador com certificação do Inmetro.', 'Nossa equipe ajuda a escolher o modelo adequado.'],
+      image: 'img/produto-mangueira-regulador.webp', illustrative: true
     }
   ]
 };
