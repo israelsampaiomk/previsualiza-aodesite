@@ -797,25 +797,118 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
 @media(max-width:767px){.pay .btn{width:100%}}
 
 /* ================================================================
-   TOPO NO CELULAR — título em ~3 linhas e fachada visível abaixo do botão
+   PRIMEIRA DOBRA (redesign) — cabeçalho claro, título azul-marinho,
+   produtos à direita e faixa de diferenciais
    ================================================================ */
+:root{--navy:#13294B;--navy-2:#2A4470;--sky:#3AA6E0;--sky-soft:#E6F4FC}
+
+/* Barra superior e cabeçalho */
+.topbar{background:var(--navy)}
+.header{background:rgb(255 255 255/.94)}
+.header .container{gap:24px}
+.brand-logo img{height:60px}
+@media(min-width:1100px){.nav{flex:1;justify-content:center}}
+.nav ul{gap:2px}
+.nav a{position:relative;padding:10px 12px;border-radius:10px;color:var(--navy);font-weight:600}
+.nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2.5px;border-radius:2px;background:var(--brand);transform:scaleX(0);transition:transform 250ms var(--ease-out)}
+.nav a.is-active{background:none;color:var(--brand);box-shadow:none}
+.nav a.is-active::after{transform:scaleX(1)}
+@media(hover:hover) and (pointer:fine){.nav a:not(.is-active):hover{background:none;color:var(--brand)}}
+.header-cta{padding:12px 18px 12px 16px;gap:9px;box-shadow:0 10px 22px -12px rgb(22 184 62/.8)}
+.header-cta .arrow{margin-left:-2px}
+@media(min-width:1100px) and (max-width:1279px){.nav a{padding-inline:9px;font-size:.88rem}.nav a::after{left:9px;right:9px}}
+
+/* Hero */
+.hx{position:relative;overflow:hidden;isolation:isolate;background:#fff;color:var(--navy)}
+.hx-bg{position:absolute;inset:0 0 0 36%;z-index:-3;overflow:hidden}
+.hx-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 40%;filter:blur(6px) saturate(1.05);transform:scale(1.08)}
+.hx-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,rgb(255 255 255/.88) 22%,rgb(255 255 255/.55) 52%,rgb(255 255 255/.35) 100%)}
+.hx-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:24px;min-height:540px;padding-block:52px 150px}
+.hx-title{font-size:clamp(2.4rem,3.7vw,3.5rem);font-weight:900;letter-spacing:-.035em;line-height:1.03;color:var(--navy)}
+.hx-title .hx-l1{display:block}
+.hx-title .hx-l2{display:block;margin-top:4px;color:var(--brand);font-style:italic}
+.hx-swoosh{display:block;width:min(340px,72%);height:auto;margin-top:10px}
+.hx-sub{margin-top:16px;max-width:31rem;font-size:clamp(1.08rem,1.45vw,1.28rem);line-height:1.45;color:var(--navy-2)}
+.hx-sub strong{color:var(--navy)}
+.hx-actions{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hx-cta{padding:18px 26px 18px 22px;font-size:1.14rem;gap:12px;box-shadow:0 18px 34px -14px rgb(22 184 62/.75)}
+.hx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:.86rem;color:rgb(19 41 75/.72)}
+.hx-meta a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--navy);transition:color 200ms ease}
+.hx-meta .star{color:#FFB400}
+.hx-meta .ph{color:var(--brand)}
+@media(hover:hover) and (pointer:fine){.hx-meta a:hover{color:var(--brand)}}
+.hx .open-badge{background:rgb(19 41 75/.07);color:rgb(19 41 75/.7)}
+.hx .open-badge.is-open{background:rgb(22 184 62/.12);color:#0E8A2E}
+
+/* Produtos (botijão + galão) */
+.hx-visual{position:relative;height:430px;margin:0}
+.hx-glow{position:absolute;border-radius:50%;pointer-events:none}
+.hx-glow.w{right:0;top:4%;width:62%;aspect-ratio:1;background:radial-gradient(circle,rgb(58 166 224/.34),rgb(58 166 224/0) 66%)}
+.hx-glow.g{left:4%;bottom:4%;width:62%;aspect-ratio:1;background:radial-gradient(circle,rgb(255 64 19/.2),rgb(255 64 19/0) 66%)}
+.hx-floor{position:absolute;left:10%;right:4%;bottom:4px;height:46px;border-radius:50%;background:radial-gradient(closest-side,rgb(19 41 75/.32),rgb(19 41 75/0))}
+.hx-galao,.hx-botijao{position:absolute;bottom:18px;width:auto;height:auto}
+.hx-galao{right:0;max-height:100%;max-width:60%;filter:drop-shadow(0 26px 26px rgb(19 41 75/.26))}
+.hx-botijao{left:8%;max-height:80%;max-width:48%;z-index:1;filter:drop-shadow(0 30px 28px rgb(19 41 75/.34))}
+
+/* Onda laranja + faixa azul-marinho */
+.hx-wave{position:absolute;left:0;bottom:0;width:100%;height:120px;z-index:-1;pointer-events:none}
+
+/* Faixa de diferenciais */
+.hx-strip-wrap{position:relative;z-index:3;margin-top:-62px;background:linear-gradient(180deg,var(--navy) 0 50%,transparent 50%)}
+.hx-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;padding:8px;border-radius:22px;background:#fff;border:1px solid rgb(19 41 75/.08);box-shadow:0 24px 48px -24px rgb(19 41 75/.45)}
+.hx-strip li{display:flex;align-items:center;gap:14px;padding:16px 22px;min-width:0}
+.hx-strip li+li:not(.hx-badge){border-left:1px solid rgb(19 41 75/.12)}
+.hx-strip svg{flex-shrink:0;color:var(--navy)}
+.hx-strip h3{font-size:1.02rem;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--navy)}
+.hx-strip p{margin-top:2px;font-size:.85rem;line-height:1.35;color:rgb(19 41 75/.66)}
+.hx-strip .hx-badge{gap:10px;margin-left:6px;padding:12px 20px;border-radius:16px;background:var(--navy);color:#fff}
+.hx-badge strong{font-family:var(--font-display);font-size:2.3rem;font-style:italic;font-weight:900;line-height:1;color:var(--brand)}
+.hx-badge span{font-family:var(--font-display);font-size:.76rem;font-weight:800;line-height:1.15;letter-spacing:.05em;text-transform:uppercase}
+
+@media(min-width:1024px) and (max-height:860px){
+  .hx-inner{min-height:0;padding-block:34px 128px}
+  .hx-visual{height:360px}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .hx-inner{grid-template-columns:1fr;min-height:0;padding-block:40px 130px;gap:8px}
+  .hx-bg{inset:auto 0 0 0;height:56%}
+  .hx-bg::after{background:linear-gradient(180deg,#fff 0%,rgb(255 255 255/.5) 40%,rgb(255 255 255/.2) 100%)}
+  .hx-visual{height:340px;max-width:560px;width:100%;justify-self:center}
+  .hx-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hx-strip .hx-badge{display:none}
+  .hx-strip li{padding:14px 16px}
+  .hx-botijao{left:auto;right:49%}
+  .hx-galao{right:auto;left:44%}
+}
+
 @media(max-width:767px){
-  .hero-inner{padding-block:22px 0}
-  .hero h1{font-size:clamp(1.55rem,8.3vw,2.05rem);line-height:1.08}
-  .hero h1 .l1,.hero h1 .l2{display:inline}
-  .hero h1 .l1::after{content:" "}
-  .swoosh{width:120px;margin-top:6px}
-  .hero-text{margin-top:10px;font-size:.96rem;line-height:1.5}
-  .hero-actions{margin-top:16px;gap:8px}
-  .hero-cta{padding:14px 18px;font-size:1rem}
-  .hero-photo{position:relative;inset:auto;height:208px;margin:14px -20px 0;z-index:0}
-  /* altura da foto acompanha a altura da tela para os diferenciais ficarem acima do botão flutuante */
-  /* faixa com a mesma proporção da foto: a fachada aparece inteira; os diferenciais sobrepõem só a calçada */
-  .hero-photo{height:calc(100vw * 864 / 1580);margin-top:0}
-  .hero-photo .pic img{object-position:100% 100%}
-  .hero::after{bottom:-122px}
-  .hero-photo::after{background:linear-gradient(180deg,var(--ink) 0%,rgb(23 23 23/.82) 6%,rgb(23 23 23/.5) 13%,rgb(23 23 23/.22) 21%,rgb(23 23 23/.06) 29%,rgb(23 23 23/0) 36%)}
-  .benefits{margin-top:-18px}
+  .brand-logo img{height:52px}
+  .hx-bg{inset:auto 0 0 0;height:min(260px,calc(100svh - 490px))}
+  .hx-bg::after{background:linear-gradient(180deg,#fff 0%,rgb(255 255 255/.6) 30%,rgb(255 255 255/.38) 100%)}
+  .hx-inner{grid-template-columns:1fr;gap:0;min-height:0;padding-block:20px 52px}
+  .hx-title{font-size:clamp(1.9rem,9.2vw,2.3rem);line-height:1.05}
+  .hx-title .hx-l2{margin-top:2px}
+  .hx-swoosh{width:190px;margin-top:6px}
+  .hx-sub{margin-top:10px;font-size:1rem;line-height:1.45}
+  .hx-actions{margin-top:16px;align-items:stretch;gap:10px}
+  .hx-cta{width:100%;padding:15px 18px;font-size:1.06rem}
+  .hx-meta{justify-content:center;gap:6px 14px;font-size:.8rem}
+  .hx-meta .tel,.hx-meta a[data-href]{display:none}
+  .hx-visual{height:190px;height:clamp(130px,calc(100svh - 606px),190px);margin:6px -20px 0}
+  .hx-glow.w{right:6%;width:52%}
+  .hx-glow.g{left:8%;width:52%}
+  .hx-botijao{left:auto;right:47%;max-height:84%}
+  .hx-galao{right:auto;left:41%;max-height:98%}
+  .hx-floor{left:14%;right:10%;height:30px}
+  .hx-wave{height:64px}
+  .hx-strip-wrap{margin-top:-30px}
+  .hx-strip{grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:18px}
+  .hx-strip li{flex-direction:column;justify-content:center;gap:6px;padding:12px 6px;text-align:center}
+  .hx-strip li+li:not(.hx-badge){border-left:1px solid rgb(19 41 75/.12)}
+  .hx-strip svg{width:26px;height:26px}
+  .hx-strip h3{font-size:.8rem;line-height:1.2}
+  .hx-strip p{display:none}
+  .hx-strip .hx-badge{display:none}
 
   /* WhatsApp flutuante: pílula menor, centralizada embaixo (como no computador) */
   .float-whats{left:50%;right:auto;transform:translateX(-50%);width:auto;height:auto;padding:9px 18px 9px 11px;gap:9px;border-radius:999px;border-width:2px;font-size:.88rem}
@@ -906,7 +999,7 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
-    <a class="btn btn-whats btn-md header-cta" data-wa="header" target="_blank" rel="noopener" href="https://wa.link/l08bms"><svg width="22" height="22"><use href="#i-whats"/></svg>Peça pelo WhatsApp</a>
+    <a class="btn btn-whats btn-md header-cta" data-wa="header" target="_blank" rel="noopener" href="https://wa.link/l08bms"><svg width="22" height="22"><use href="#i-whats"/></svg>Pedir pelo WhatsApp<svg class="arrow" width="16" height="16"><use href="#i-right"/></svg></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
   </div>
 </header>
@@ -931,35 +1024,45 @@ dialog.modal::backdrop{background:rgb(23 23 23/.6);-webkit-backdrop-filter:blur(
 
 <main id="conteudo">
 
-<!-- 03 · HERO -->
-<section class="hero" id="inicio" aria-labelledby="hero-title">
-  <div class="hero-dots" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <h1 id="hero-title"><span class="l1 rv" style="--d:0ms">Acabou o gás ou a água?</span><span class="l2 rv" style="--d:70ms">A Ilha Gás entrega para você!</span></h1>
-      <svg class="swoosh mobile-only" viewBox="0 0 160 14" aria-hidden="true"><path d="M3 10C45 2 110 1 157 6" fill="none" stroke="#FF4013" stroke-width="5" stroke-linecap="round"/></svg>
-      <p class="hero-text rv" style="--d:130ms">Peça seu botijão de gás ou galão de água pelo WhatsApp, com praticidade e atendimento rápido.</p>
-      <div class="hero-actions rv" style="--d:180ms">
-        <a class="btn btn-whats btn-xl hero-cta" data-wa="hero" target="_blank" rel="noopener" href="https://wa.link/l08bms"><svg width="26" height="26"><use href="#i-whats"/></svg>Faça seu pedido pelo WhatsApp<svg class="arrow" width="20" height="20"><use href="#i-arrow"/></svg></a>
-        <span class="hero-meta"><span class="open-badge" data-open-badge></span><a data-tel="main" href="tel:+5527999321582"><svg width="16" height="16"><use href="#i-phone"/></svg><span data-bind="phoneMain">(27) 99932-1582</span></a></span>
+<!-- 03 · PRIMEIRA DOBRA (HERO) -->
+<section class="hx" id="inicio" aria-labelledby="hero-title">
+  <div class="hx-bg" aria-hidden="true"><img src="img/fachada.webp" alt="" width="1600" height="759" decoding="async"></div>
+  <div class="container hx-inner">
+    <div class="hx-copy">
+      <h1 id="hero-title" class="hx-title rv"><span class="hx-l1">Seu gás e sua água,</span> <span class="hx-l2">sempre pertinho de você!</span></h1>
+      <svg class="hx-swoosh rv" style="--d:60ms" viewBox="0 0 340 18" aria-hidden="true"><path d="M4 14C90 4 230 1 336 8" fill="none" stroke="#FF4013" stroke-width="6" stroke-linecap="round"/></svg>
+      <p class="hx-sub rv" style="--d:110ms">Há <strong>três décadas</strong> levando praticidade e atendimento para sua casa.</p>
+      <div class="hx-actions rv" style="--d:160ms">
+        <a class="btn btn-whats hx-cta" data-wa="hero" target="_blank" rel="noopener" href="https://wa.link/l08bms"><svg width="26" height="26"><use href="#i-whats"/></svg>Pedir pelo WhatsApp<svg class="arrow" width="20" height="20"><use href="#i-right"/></svg></a>
+        <div class="hx-meta">
+          <span class="open-badge" data-open-badge></span>
+          <a data-href="mapsPlace" href="https://share.google/fi0S6dfaIRsoFq9gA" target="_blank" rel="noopener noreferrer" aria-label="Nota 4,5 de 5 no Google com 22 avaliações — ver no Google"><svg class="star" width="15" height="15"><use href="#i-star"/></svg><span data-bind="ratingShort">4,5 · 22 avaliações no Google</span></a>
+          <a class="tel" data-tel="main" href="tel:+5527999321582"><svg class="ph" width="15" height="15"><use href="#i-phone"/></svg><span data-bind="phoneMain">(27) 99932-1582</span></a>
+        </div>
       </div>
     </div>
-    <div class="hero-photo rv" style="--d:40ms">
-      <span class="ring" aria-hidden="true"></span>
-      <div class="pic"><img src="img/fachada.webp" alt="Fachada da Ilha Gás na R. Hermes Curry Carneiro, em Monte Belo, Vitória - ES" width="1600" height="759" fetchpriority="high" decoding="async"></div>
-      <a class="hero-rating" data-href="mapsPlace" href="https://share.google/fi0S6dfaIRsoFq9gA" target="_blank" rel="noopener noreferrer" aria-label="Nota 4,5 de 5 no Google com 22 avaliações — ver no Google"><svg width="16" height="16"><use href="#i-star"/></svg><span data-bind="ratingShort">4,5 · 22 avaliações no Google</span></a>
-    </div>
+    <figure class="hx-visual rv" style="--d:80ms">
+      <span class="hx-glow w" aria-hidden="true"></span>
+      <span class="hx-glow g" aria-hidden="true"></span>
+      <span class="hx-floor" aria-hidden="true"></span>
+      <img class="hx-galao" src="img/produto-galao-agua.webp" alt="Galão de água" width="348" height="451" fetchpriority="high" decoding="async">
+      <img class="hx-botijao" src="img/produto-botijao-p13.webp" alt="Botijão de gás P13 Supergasbras" width="305" height="411" fetchpriority="high" decoding="async">
+    </figure>
   </div>
+  <svg class="hx-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 92C300 112 640 70 960 52S1330 18 1440 4V120H0Z" fill="#FF4013"/>
+    <path d="M0 108C340 122 700 92 1000 78S1340 52 1440 44V120H0Z" fill="#13294B"/>
+  </svg>
 </section>
 
 <!-- 04 · DIFERENCIAIS -->
-<section class="benefits" aria-label="Nossos diferenciais">
+<section class="hx-strip-wrap" aria-label="Nossos diferenciais">
   <div class="container">
-    <ul class="benefits-bar">
-      <li class="benefit"><svg width="34" height="34"><use href="#i-truck"/></svg><h3>Entrega de gás e água</h3></li>
-      <li class="benefit"><svg width="32" height="32"><use href="#i-whats"/></svg><h3>Pedido pelo WhatsApp</h3></li>
-      <li class="benefit"><svg width="32" height="32"><use href="#i-card"/></svg><h3>Cartão, Pix e PicPay</h3></li>
-      <li class="benefit"><svg width="32" height="32"><use href="#i-award"/></svg><h3>Há três décadas com você</h3></li>
+    <ul class="hx-strip rv">
+      <li><svg width="38" height="38"><use href="#i-shield"/></svg><div><h3>Compra segura</h3><p>Cartão, Pix ou PicPay</p></div></li>
+      <li><svg width="40" height="40"><use href="#i-truck"/></svg><div><h3>Entrega rápida</h3><p>Gás e água no seu endereço</p></div></li>
+      <li><svg width="36" height="36"><use href="#i-star"/></svg><div><h3>Qualidade Supergasbras</h3><p>Gás de marca reconhecida</p></div></li>
+      <li class="hx-badge"><strong>3</strong><span>décadas<br>com você</span></li>
     </ul>
   </div>
 </section>
