@@ -17,6 +17,7 @@ Substitua o arquivo em `img/` mantendo **o mesmo nome** — não é preciso mexe
 | `img/botijao-p13.webp` | primeira dobra e vitrine (botijão P13) | foto com fundo transparente, de preferência com mais de 1000 px de altura |
 | `img/mascote-ernando.webp` | primeira dobra (mascotes) | PNG/WebP com fundo transparente |
 | `img/produto-cilindro-p45.webp` | vitrine (P45) | fundo transparente |
+| `img/gas-do-povo.webp` | seção Gás do Povo | banner oficial do programa |
 | `img/favicon.png`, `img/apple-touch-icon.png` | ícone da aba / atalho no celular | quadrado, 64 px e 180 px |
 
 A marca "Ernando Gás" do cabeçalho e do rodapé é feita em HTML/CSS (não usa arquivo de logo).
