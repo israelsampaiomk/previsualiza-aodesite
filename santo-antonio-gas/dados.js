@@ -72,25 +72,38 @@ window.CONFIG = {
   },
 
   // Vitrine. Sem preços: valores e disponibilidade são informados no atendimento.
-  // image: null mostra um espaço reservado. Para pôr foto, salve em img/ e escreva o caminho (ex.: 'img/produto-p13.webp').
+  // Fotos em img/. illustrative: true mostra o selo "Imagem ilustrativa".
+  // image: null mostra um espaço reservado ("Foto em breve").
   products: [
     {
       eyebrow: 'Mais pedido', name: 'Botijão P13', tag: 'GLP 13 kg',
       description: 'O botijão de gás de cozinha das casas e apartamentos, entregue cheio e conferido.',
       details: ['Uso residencial: fogão de casa ou apartamento.', 'Botijão de 13 kg de GLP, o gás de cozinha comum.', 'Troca do vazio pelo cheio na entrega.'],
-      image: null, illustrative: false
+      image: 'img/produto-botijao-p13.webp', illustrative: true
+    },
+    {
+      eyebrow: 'Para empilhadeiras', name: 'Cilindro P20', tag: 'GLP 20 kg',
+      description: 'Cilindro de 20 kg usado em empilhadeiras de depósitos, galpões e indústrias.',
+      details: ['Feito para máquinas empilhadeiras a gás.', 'Cilindro de 20 kg de GLP.', 'Pergunte à equipe sobre entregas frequentes para a sua empresa.'],
+      image: 'img/produto-cilindro-p20.webp', illustrative: true
     },
     {
       eyebrow: 'Para comércios', name: 'Cilindro P45', tag: 'GLP 45 kg',
-      description: 'Cilindro maior para restaurantes, lanchonetes e condomínios. Consulte a disponibilidade.',
+      description: 'Cilindro maior para restaurantes, lanchonetes e condomínios que gastam mais gás.',
       details: ['Indicado para cozinhas comerciais e centrais de gás.', 'Cilindro de 45 kg de GLP.', 'Precisa de instalação feita conforme as normas técnicas.'],
-      image: null, illustrative: false
+      image: 'img/produto-cilindro-p45.webp', illustrative: true
+    },
+    {
+      eyebrow: 'Água para beber', name: 'Água mineral 20 L', tag: 'Galão 20 L',
+      description: 'Galão de 20 litros para o bebedouro de casa, do escritório ou do comércio.',
+      details: ['Galão retornável de 20 litros.', 'Serve nos bebedouros e suportes comuns.', 'Dá para pedir junto com o gás, na mesma entrega.'],
+      image: 'img/produto-agua-20l.webp', illustrative: true
     },
     {
       eyebrow: 'Instalação segura', name: 'Mangueira e regulador', tag: 'Acessórios',
       description: 'Peças para ligar o botijão ao fogão. Troque quando estiverem vencidas ou ressecadas.',
       details: ['Confira a validade impressa na mangueira.', 'Prefira peças com selo do Inmetro.', 'Pergunte à equipe qual modelo serve no seu fogão.'],
-      image: null, illustrative: false
+      image: 'img/produto-mangueira-regulador.webp', illustrative: true
     }
   ]
-};
+};;

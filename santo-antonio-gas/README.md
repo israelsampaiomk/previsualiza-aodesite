@@ -18,10 +18,10 @@ Substitua o arquivo em `img/` mantendo **o mesmo nome**. Cada imagem aparece uma
 | --- | --- |
 | `img/logo.webp` | cabeçalho (logo sem fundo, ~300 px de largura) |
 | `img/fachada.webp` | cartão de foto do topo |
-| `img/entregador.webp` | seção "Gás do Povo" |
+| `img/gas-do-povo.webp` | seção "Gás do Povo" |
 | `img/equipe.webp` | seção "Sobre nós" |
 | `img/favicon.svg`, `img/apple-touch-icon.png` | ícone da aba / atalho no celular |
 
-Fotos de produtos: hoje aparecem como espaço reservado ("Foto em breve"). Salve a foto em `img/` (ex.: `img/produto-p13.webp`) e troque `image: null` pelo caminho no produto correspondente em `dados.js`.
+Fotos de produtos (fundo transparente): `img/produto-botijao-p13.webp`, `img/produto-cilindro-p20.webp`, `img/produto-cilindro-p45.webp`, `img/produto-agua-20l.webp`, `img/produto-mangueira-regulador.webp`. Para tirar uma foto, use `image: null` no produto em `dados.js` (aparece "Foto em breve").
 
 Publicação automática: cada push na branch `main` que altera esta pasta gera um novo deploy em https://santo-antonio-gas.vercel.app.
