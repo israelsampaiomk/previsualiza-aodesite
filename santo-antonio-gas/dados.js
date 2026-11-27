@@ -1,7 +1,7 @@
 /* =================================================================
    INFORMAÇÕES — SANTO ANTÔNIO GÁS
    Edite apenas este arquivo para alterar os dados do site.
-   Cores e fontes ficam em tema.css. Imagens na pasta img/ (veja o README.md).
+   Cores e fontes ficam em tema.css (visual no modelo do Ernando Gás). Imagens na pasta img/ (veja o README.md).
    Itens "PENDENTE" aguardam confirmação da empresa.
    ================================================================= */
 window.CONFIG = {
@@ -48,6 +48,7 @@ window.CONFIG = {
   // Lista oficial de bairros atendidos. Vazia = o site orienta consultar pelo WhatsApp.
   serviceAreasTitle: 'Bairros atendidos',
   serviceAreas: [],   // PENDENTE: bairros onde a empresa entrega
+  illustrativeAreas: false,
   serviceAreaFallback: 'Mande seu endereço pelo WhatsApp e a equipe confirma se a entrega chega até você.',
 
   // Depoimentos REAIS, com autorização do cliente. Vazio = mostra só a nota do Google.
@@ -60,8 +61,9 @@ window.CONFIG = {
     serviceArea: 'Olá! Vocês entregam no meu endereço? Meu bairro é:',
     howToOrder:  'Olá! Quero pedir gás. Produto e endereço:',
     gasDoPovo:   'Olá! Tenho o benefício Gás do Povo e queria tirar uma dúvida.',
+    payment:     'Olá! Como posso pagar o pedido?',
     footer:      'Olá! Vim pelo site da Santo Antônio Gás e queria uma informação.',
-    product:     'Olá! Vim pelo site e quero pedir: {produto}.',
+    product:     'Olá! Quero encomendar pelo site: {produto}.',
     productInfo: 'Olá! Queria saber mais sobre: {produto}.'
   },
 
@@ -72,19 +74,19 @@ window.CONFIG = {
       eyebrow: 'Mais pedido', name: 'Botijão P13', tag: 'GLP 13 kg',
       description: 'O botijão de gás de cozinha das casas e apartamentos, entregue cheio e conferido.',
       details: ['Uso residencial: fogão de casa ou apartamento.', 'Botijão de 13 kg de GLP, o gás de cozinha comum.', 'Troca do vazio pelo cheio na entrega.'],
-      image: null
+      image: null, illustrative: false
     },
     {
       eyebrow: 'Para comércios', name: 'Cilindro P45', tag: 'GLP 45 kg',   // PENDENTE: confirmar se a revenda trabalha com P45
       description: 'Cilindro maior para restaurantes, lanchonetes e condomínios. Consulte a disponibilidade.',
       details: ['Indicado para cozinhas comerciais e centrais de gás.', 'Cilindro de 45 kg de GLP.', 'Precisa de instalação feita conforme as normas técnicas.'],
-      image: null
+      image: null, illustrative: false
     },
     {
       eyebrow: 'Instalação segura', name: 'Mangueira e regulador', tag: 'Acessórios',   // PENDENTE: confirmar se a revenda vende acessórios
       description: 'Peças para ligar o botijão ao fogão. Troque quando estiverem vencidas ou ressecadas.',
       details: ['Confira a validade impressa na mangueira.', 'Prefira peças com selo do Inmetro.', 'Pergunte à equipe qual modelo serve no seu fogão.'],
-      image: null
+      image: null, illustrative: false
     }
   ]
 };

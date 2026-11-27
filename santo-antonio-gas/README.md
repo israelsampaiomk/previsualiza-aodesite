@@ -1,6 +1,6 @@
 # Santo Antônio Gás — prévia do site
 
-Revenda de gás de cozinha em Santo Antônio, Vitória - ES. Página única com três arquivos:
+Revenda de gás de cozinha em Santo Antônio, Vitória - ES. Visual no modelo do site do Ernando Gás. Página única com três arquivos:
 
 | Arquivo | O que tem |
 | --- | --- |
@@ -13,13 +13,12 @@ A prévia tem `noindex` (o Google não indexa). Retire a linha `<meta name="robo
 
 ## Trocar imagens
 
-Substitua o arquivo em `img/` mantendo **o mesmo nome**. Cada imagem aparece uma única vez no site.
+Substitua o arquivo em `img/` mantendo **o mesmo nome**. Cada imagem aparece uma única vez no site. O nome da loja no cabeçalho e no rodapé é texto (sem arquivo de logo).
 
 | Arquivo | Onde aparece |
 | --- | --- |
-| `img/logo.webp` | cabeçalho (no rodapé o nome é escrito em texto) |
 | `img/fachada.webp` | cartão de foto do topo |
-| `img/entregador.webp` | seção "Como pedir" |
+| `img/entregador.webp` | seção "Gás do Povo" |
 | `img/equipe.webp` | seção "Sobre nós" |
 | `img/favicon.svg`, `img/apple-touch-icon.png` | ícone da aba / atalho no celular |
 
