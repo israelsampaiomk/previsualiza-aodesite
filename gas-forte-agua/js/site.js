@@ -83,6 +83,18 @@
     if (l.dataset.dias.split(',').indexOf(hoje) > -1) l.classList.add('hoje');
   });
 
+  // Bairros: no celular mostra os primeiros e um botão para ver todos
+  var lista = document.getElementById('bairros-lista'), mais = document.getElementById('bairros-mais');
+  if (lista && mais) {
+    var txt = mais.textContent;
+    mais.addEventListener('click', function () {
+      var aberta = lista.classList.toggle('aberta');
+      mais.setAttribute('aria-expanded', String(aberta));
+      mais.textContent = aberta ? 'Mostrar menos' : txt;
+      if (!aberta) document.getElementById('bairros').scrollIntoView();
+    });
+  }
+
   var ano = document.getElementById('ano');
   if (ano) ano.textContent = new Date().getFullYear();
 })();
