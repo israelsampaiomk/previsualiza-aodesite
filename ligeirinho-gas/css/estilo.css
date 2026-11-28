@@ -39,8 +39,9 @@ address{font-style:normal}
 .topo{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.94);box-shadow:inset 0 -3px 0 var(--laranja);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);transition:box-shadow .3s}
 .topo.is-rolado{box-shadow:inset 0 -3px 0 var(--laranja),0 10px 24px -18px rgba(0,0,0,.4)}
 .topo__in{max-width:var(--cx);margin:0 auto;height:var(--topo-h);padding:0 16px 0 14px;display:flex;align-items:center;gap:12px}
-.marca{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto}
-.marca__mascote{width:48px;height:48px}
+.marca{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto;min-width:0}
+.marca__mascote{width:48px;height:48px;flex:none}
+.marca__logo{display:block;width:auto;height:auto;max-height:28px;max-width:min(52vw,210px);min-width:0}
 .marca__txt{display:flex;flex-direction:column;line-height:1}
 .marca__nome{font:italic 800 27px/1 var(--f-tit);color:var(--laranja);text-transform:uppercase;letter-spacing:.01em}
 .marca__sub{font:600 11.5px/1.2 var(--f-txt);color:var(--branco);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
@@ -67,6 +68,7 @@ address{font-style:normal}
   .topo__wa{width:auto;padding:0 18px}
   .topo__wa span{display:inline}
   .marca__mascote{width:54px;height:54px}
+  .marca__logo{max-height:36px;max-width:250px}
 }
 
 /* ---------- Primeira dobra ---------- */
