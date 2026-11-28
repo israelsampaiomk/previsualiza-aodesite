@@ -19,7 +19,8 @@ Todos os botões de pedido abrem `https://api.whatsapp.com/send?phone=5527999945
 
 - `logo-gas-forte.webp`: logotipo enviado pela empresa (fundo escuro removido).
 - `fachada-gas-forte.webp` / `-sm.webp`: foto da loja enviada pela empresa (seção Sobre).
-- `botijao-gas.webp`, `agua-mineral.webp`: imagens ilustrativas de produto, sem marca (fundo transparente). Trocar por fotos reais da loja quando houver.
+- `botijao-supergasbras.webp`: botijão Supergasbras enviado pelo usuário (fundo branco removido).
+- `agua-mineral.webp`: imagem ilustrativa de garrafão, sem marca (fundo transparente).
 - `og-gas-forte.jpg`: imagem de compartilhamento (WhatsApp/redes).
 - `favicon.svg`, `favicon.png`, `apple-touch-icon.png`: ícones da aba.
 
