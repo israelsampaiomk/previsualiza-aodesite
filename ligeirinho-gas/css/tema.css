@@ -1,0 +1,32 @@
+/* =================================================================
+   TEMA — LIGEIRINHO GÁS E ÁGUA MINERAL
+   Vermelho (energia, marca do gás) + branco (leveza) + azul-marinho
+   (contraste). Verde somente no WhatsApp. Troque aqui e o site todo muda.
+   ================================================================= */
+:root{
+  --vermelho:#D7192A;
+  --vermelho-esc:#A9101E;
+  --vermelho-claro:#FDEEEF;
+  --marinho:#13213D;
+  --marinho-2:#1D2F55;
+  --texto:#1B2234;
+  --texto-2:#596174;
+  --linha:#E6E8EE;
+  --suave:#F5F6F9;
+  --creme:#FFF8F6;
+  --branco:#FFFFFF;
+  --dourado:#C9A548;           /* detalhe do botijão */
+  --verde-wa:#25D366;
+  --verde-wa-esc:#1B9E4E;
+
+  --f-tit:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
+  --f-txt:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+
+  --sombra-s:0 6px 18px -10px rgba(19,33,61,.25);
+  --sombra:0 22px 48px -24px rgba(19,33,61,.35);
+  --raio:16px;
+  --raio-g:24px;
+  --cx:1180px;
+  --topo-h:70px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
