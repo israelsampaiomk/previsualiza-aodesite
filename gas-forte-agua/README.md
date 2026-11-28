@@ -1,0 +1,27 @@
+# Gás Forte e Água — site
+
+Prévia: https://gas-forte-agua.vercel.app (projeto Vercel `gas-forte-agua`, time `sites-e-testes`; publica sozinho a cada push na `main` que mude esta pasta).
+
+Site estático (HTML + CSS + JS, sem build). Independente dos outros sites deste repositório.
+
+## Onde mexer
+
+| O que | Arquivo |
+|---|---|
+| Textos, seções, links, horários e dados para o Google | `index.html` |
+| Cores, fontes, layout e animações | `css/estilo.css` (cores no topo, em `:root`) |
+| Menu do celular, entrada das seções, mapa, dia de hoje nos horários | `js/site.js` |
+| Imagens | `img/` |
+
+Todos os botões de pedido abrem `https://api.whatsapp.com/send?phone=5527999945420`.
+
+## Imagens
+
+- `logo-gas-forte.webp`: logotipo do site atual da empresa (Canva).
+- `botijao-gas.webp`, `agua-mineral.webp`: imagens ilustrativas de produto, sem marca (fundo transparente). Trocar por fotos reais da loja quando houver.
+- `og-gas-forte.jpg`: imagem de compartilhamento (WhatsApp/redes).
+- `favicon.svg`, `favicon.png`, `apple-touch-icon.png`: ícones da aba.
+
+## Antes de ir para o domínio oficial
+
+Remover a linha `<meta name="robots" content="noindex, nofollow">` do `index.html` (está ali só porque esta é uma prévia).
