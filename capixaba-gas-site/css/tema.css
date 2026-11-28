@@ -1,26 +1,30 @@
 /* =================================================================
    TEMA — CAPIXABA GÁS
-   Laranja e branco predominantes (identidade de revenda Supergasbras).
-   Verde só no WhatsApp. Sem azul.
+   Laranja e branco predominantes (revenda Supergasbras), equilibrados
+   com bastante branco e cinza-claro. Verde só no WhatsApp. Sem azul.
    Troque os valores aqui e o site todo muda.
    ================================================================= */
 :root{
-  --laranja:#E9470B;         /* cor da marca: primeira dobra, botões, destaques */
-  --laranja-esc:#C93605;     /* hover e textos laranja pequenos sobre fundo claro */
-  --laranja-claro:#FFF0E8;   /* fundos suaves */
+  --laranja:#E85B20;         /* cor da marca: primeira dobra, atendimento, botões */
+  --laranja-esc:#C94712;     /* hover e textos laranja sobre fundo claro */
+  --laranja-claro:#FFF0E8;   /* fundos suaves (bairros, detalhes) */
   --branco:#FFFFFF;
   --cinza-claro:#F5F5F5;     /* seções neutras */
-  --escuro:#252525;          /* títulos e rodapé */
-  --texto:#4A4A4A;
-  --texto-claro:#6E6E6E;
-  --linha:#E9E3DF;
-  --verde-wa:#25D366;        /* somente WhatsApp (botão flutuante e ícones) */
+  --escuro:#252525;          /* texto principal e rodapé */
+  --texto:#252525;
+  --texto-claro:#666666;     /* texto secundário */
+  --linha:#ECE6E2;
+  --verde-wa:#25D366;        /* somente WhatsApp */
 
   --fonte:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 
-  --raio:16px;
-  --raio-g:26px;
-  --sombra:0 20px 40px -22px rgba(120,40,0,.35);
+  /* Sombras suaves e consistentes */
+  --sombra-card:0 12px 32px -14px rgba(0,0,0,.18);
+  --sombra:0 18px 40px -20px rgba(0,0,0,.28);
+  --sombra-titulo:0 2px 5px rgba(0,0,0,.22);   /* títulos brancos sobre laranja/fotos */
+
+  --raio:14px;
+  --raio-g:20px;
   --cx:1200px;
   --topo-h:72px;
 }

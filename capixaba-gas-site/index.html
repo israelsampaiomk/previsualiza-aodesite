@@ -101,10 +101,10 @@
       </span>
     </a>
     <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="#sobre">A empresa</a>
       <a href="#produtos">Produtos</a>
       <a href="#bairros">Bairros</a>
       <a href="#pedido">Pedido rápido</a>
-      <a href="#sobre">A empresa</a>
       <a href="#atendimento">Contato</a>
       <a href="#localizacao">Localização</a>
       <a class="menu__tel" href="tel:+552732003363" data-tel><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg> Ligar (27) 3200-3363</a>
@@ -125,11 +125,11 @@
   <div class="hero__in">
     <div class="hero__texto">
       <p class="hero__tag"><span>Capixaba Gás</span> Gás Supergasbras e água mineral</p>
-      <h1 id="hero-titulo" class="hero__titulo">Seu gás <em>Supergasbras</em> em Vitória!</h1>
-      <p class="hero__apoio">Gás de cozinha e água mineral para sua casa. Faça seu pedido pelo WhatsApp.</p>
+      <h1 id="hero-titulo" class="hero__titulo">Seu gás acabou? <span>Conte com a <em>Capixaba Gás!</em></span></h1>
+      <p class="hero__apoio">Gás Supergasbras e água mineral para sua casa. Faça seu pedido de forma prática pelo WhatsApp.</p>
       <div class="hero__acoes">
         <a class="btn btn--branco btn--lg" href="https://wa.me/5527999292671" data-wa="gas" target="_blank" rel="noopener" id="hero-cta">
-          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir pelo WhatsApp
+          <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Fazer meu pedido
         </a>
         <a class="btn btn--contorno btn--lg" href="#produtos">Conhecer produtos</a>
       </div>
@@ -150,61 +150,90 @@
   </div>
 </section>
 
+<!-- ============ SOBRE ============ -->
+<section class="secao sobre" id="sobre" aria-labelledby="sobre-titulo">
+  <div class="cx sobre__grade">
+    <figure class="sobre__foto">
+      <img src="img/fachada.webp" alt="Fachada da Capixaba Gás na Rodovia Serafim Derenzi, 10212, em Joana D'Arc, Vitória" width="1200" height="896" loading="lazy">
+      <figcaption><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Rodovia Serafim Derenzi, 10212 · Joana D'Arc</figcaption>
+    </figure>
+    <div class="sobre__texto">
+      <p class="cab__eyebrow">A empresa</p>
+      <h2 id="sobre-titulo" class="cab__titulo">Sua revenda de gás Supergasbras em Joana D'Arc.</h2>
+      <p>Somos a Capixaba Gás: gás de cozinha Supergasbras e água mineral para a sua casa, aqui na Rodovia Serafim Derenzi, em Vitória.</p>
+      <p>Abrimos todos os dias da semana. É só chamar no WhatsApp ou ligar para a gente.</p>
+      <ul class="sobre__fatos">
+        <li><strong>Supergasbras</strong><span>marca do gás</span></li>
+        <li><strong>7 dias</strong><span>por semana</span></li>
+        <li><strong>21+</strong><span>bairros de Vitória</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIAIS ============ -->
+<section class="difs" aria-labelledby="difs-titulo">
+  <div class="cx">
+    <h2 id="difs-titulo" class="cab__titulo difs__titulo">Por que pedir na Capixaba Gás</h2>
+    <ol class="difs__lista">
+      <li><span class="difs__ico"><svg class="ico" aria-hidden="true"><use href="#i-gas"/></svg></span><h3>Gás Supergasbras</h3><p>Trabalhamos com a marca Supergasbras.</p></li>
+      <li><span class="difs__ico"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span><h3>Pedido pelo WhatsApp</h3><p>Mande o produto e o endereço numa mensagem.</p></li>
+      <li><span class="difs__ico"><svg class="ico" aria-hidden="true"><use href="#i-relogio"/></svg></span><h3>Aberto todos os dias</h3><p>Inclusive domingos e feriados, das 7h às 17h.</p></li>
+      <li><span class="difs__ico"><svg class="ico" aria-hidden="true"><use href="#i-entrega"/></svg></span><h3>Gás e água até você</h3><p>Peça os dois no mesmo atendimento.</p></li>
+    </ol>
+  </div>
+</section>
+
 <!-- ============ PRODUTOS ============ -->
 <section class="secao produtos" id="produtos" aria-labelledby="produtos-titulo">
   <div class="cx">
-    <header class="cab cab--linha">
-      <div>
-        <p class="cab__eyebrow">Produtos</p>
-        <h2 id="produtos-titulo" class="cab__titulo">Gás Supergasbras e água mineral em Vitória</h2>
-      </div>
-      <p class="cab__apoio">Disponibilidade e valores são informados no atendimento pelo WhatsApp.</p>
+    <header class="cab cab--centro">
+      <p class="cab__eyebrow">Produtos</p>
+      <h2 id="produtos-titulo" class="cab__titulo">Gás e água mineral para sua casa.</h2>
+      <p class="cab__apoio">Disponibilidade e valores você consulta direto com a gente pelo WhatsApp.</p>
     </header>
 
     <div class="vitrine">
-      <article class="item item--destaque">
-        <figure class="item__foto">
-          <img src="img/estoque.webp" srcset="img/estoque-sm.webp 640w, img/estoque.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" alt="Botijões Supergasbras no pátio da Capixaba Gás, em Joana D'Arc" width="1200" height="896" loading="lazy">
-          <span class="item__marca">Supergasbras</span>
+      <article class="card">
+        <figure class="card__foto">
+          <img src="img/estoque.webp" srcset="img/estoque-sm.webp 640w, img/estoque.webp 1200w" sizes="(min-width: 900px) 560px, 100vw" alt="Botijões Supergasbras no pátio da Capixaba Gás, em Joana D'Arc" width="1200" height="896" loading="lazy">
+          <span class="card__marca">Supergasbras</span>
         </figure>
-        <div class="item__info">
-          <p class="item__tipo"><svg class="ico" aria-hidden="true"><use href="#i-gas"/></svg>Gás de cozinha</p>
-          <h3 class="item__nome">Gás Supergasbras</h3>
-          <p class="item__desc">Gás de cozinha da marca Supergasbras para sua casa ou comércio. Os botijões da foto são do nosso pátio, em Joana D'Arc.</p>
+        <div class="card__corpo">
+          <p class="card__tipo"><svg class="ico" aria-hidden="true"><use href="#i-gas"/></svg>Gás de cozinha</p>
+          <h3 class="card__nome">Gás Supergasbras</h3>
+          <p class="card__desc">O gás de cozinha Supergasbras, direto do nosso pátio em Joana D'Arc para a sua casa.</p>
           <a class="btn btn--pri" href="https://wa.me/5527999292671" data-wa="gas" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir gás
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir gás pelo WhatsApp
           </a>
         </div>
       </article>
 
-      <article class="item item--agua">
-        <figure class="item__foto">
+      <article class="card card--agua">
+        <figure class="card__foto">
           <img src="img/agua-mineral.webp" alt="Galão de água mineral (imagem ilustrativa)" width="443" height="720" loading="lazy">
           <figcaption>Imagem ilustrativa</figcaption>
         </figure>
-        <div class="item__info">
-          <p class="item__tipo"><svg class="ico" aria-hidden="true"><use href="#i-agua"/></svg>Água</p>
-          <h3 class="item__nome">Água mineral</h3>
-          <p class="item__desc">Água mineral para casa, escritório ou comércio. Consulte as opções disponíveis.</p>
+        <div class="card__corpo">
+          <p class="card__tipo"><svg class="ico" aria-hidden="true"><use href="#i-agua"/></svg>Água</p>
+          <h3 class="card__nome">Água mineral</h3>
+          <p class="card__desc">Água mineral para beber em casa ou no trabalho. Consulte as opções disponíveis.</p>
           <a class="btn btn--pri" href="https://wa.me/5527999292671" data-wa="agua" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Consultar água
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Consultar água mineral
           </a>
         </div>
       </article>
+    </div>
 
-      <article class="item item--combo">
-        <figure class="item__foto">
-          <img src="img/frota.webp" srcset="img/frota-sm.webp 640w, img/frota.webp 1200w" sizes="(min-width: 900px) 25vw, 100vw" alt="Motos de entrega com galões de água e botijões Supergasbras no pátio da Capixaba Gás" width="1200" height="896" loading="lazy">
-        </figure>
-        <div class="item__info">
-          <p class="item__tipo"><svg class="ico" aria-hidden="true"><use href="#i-entrega"/></svg>Pedido completo</p>
-          <h3 class="item__nome">Gás + Água</h3>
-          <p class="item__desc">Peça o gás Supergasbras e a água mineral juntos, no mesmo atendimento.</p>
-          <a class="btn btn--pri" href="https://wa.me/5527999292671" data-wa="combo" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir os dois
-          </a>
-        </div>
-      </article>
+    <div class="combo">
+      <img class="combo__foto" src="img/frota-sm.webp" alt="Motos de entrega com galões de água e botijões Supergasbras no pátio da Capixaba Gás" width="640" height="478" loading="lazy">
+      <div class="combo__txt">
+        <h3>Precisa dos dois?</h3>
+        <p>Peça o gás Supergasbras e a água mineral no mesmo atendimento.</p>
+      </div>
+      <a class="btn btn--sec" href="https://wa.me/5527999292671" data-wa="combo" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir gás + água
+      </a>
     </div>
   </div>
 </section>
@@ -219,6 +248,7 @@
 
       <div class="bairros__cta">
         <h3>Seu bairro não está na lista?</h3>
+        <p class="bairros__chamada">Consulte a entrega no seu bairro.</p>
         <p>Entre em contato com nossa equipe e consulte a disponibilidade de entrega em outras regiões.</p>
         <a class="btn btn--branco" href="https://wa.me/5527999292671" data-wa="bairro" target="_blank" rel="noopener">
           <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Consultar outros bairros
@@ -256,8 +286,8 @@
 <section class="secao pedido" id="pedido" aria-labelledby="pedido-titulo">
   <div class="cx pedido__grade">
     <div class="pedido__texto">
-      <p class="cab__eyebrow cab__eyebrow--claro">Pedido rápido</p>
-      <h2 id="pedido-titulo" class="cab__titulo">Monte seu pedido em segundos.</h2>
+      <p class="cab__eyebrow">Pedido rápido</p>
+      <h2 id="pedido-titulo" class="cab__titulo">Precisando de gás? Faça seu pedido!</h2>
       <p>Escolha o produto e informe o bairro. A mensagem já chega pronta no WhatsApp da Capixaba Gás. É só enviar.</p>
       <ol class="pedido__passos">
         <li><span>1</span>Escolha o produto</li>
@@ -294,46 +324,12 @@
   </div>
 </section>
 
-<!-- ============ SOBRE ============ -->
-<section class="secao sobre" id="sobre" aria-labelledby="sobre-titulo">
-  <div class="cx sobre__grade">
-    <figure class="sobre__foto">
-      <img src="img/fachada.webp" alt="Fachada da Capixaba Gás na Rodovia Serafim Derenzi, 10212, em Joana D'Arc, Vitória" width="1200" height="896" loading="lazy">
-      <figcaption><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Rodovia Serafim Derenzi, 10212 · Joana D'Arc</figcaption>
-    </figure>
-    <div class="sobre__texto">
-      <p class="cab__eyebrow">A empresa</p>
-      <h2 id="sobre-titulo" class="cab__titulo">Distribuidora de gás Supergasbras em Joana D'Arc.</h2>
-      <p>A Capixaba Gás vende gás de cozinha Supergasbras e água mineral em Vitória, a partir da nossa base na Rodovia Serafim Derenzi.</p>
-      <p>Atendemos todos os dias da semana: pedidos pelo WhatsApp e atendimento por telefone.</p>
-      <ul class="sobre__fatos">
-        <li><strong>Supergasbras</strong><span>marca do gás</span></li>
-        <li><strong>7 dias</strong><span>por semana</span></li>
-        <li><strong>21+</strong><span>bairros de Vitória</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DIFERENCIAIS ============ -->
-<section class="difs" aria-labelledby="difs-titulo">
-  <div class="cx">
-    <h2 id="difs-titulo" class="sr">Por que pedir na Capixaba Gás</h2>
-    <ol class="difs__lista">
-      <li><span class="difs__ico"><svg class="ico" aria-hidden="true"><use href="#i-gas"/></svg></span><h3>Gás Supergasbras</h3><p>Trabalhamos com a marca Supergasbras.</p></li>
-      <li><span class="difs__ico"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span><h3>Pedido pelo WhatsApp</h3><p>Mande o produto e o endereço numa mensagem.</p></li>
-      <li><span class="difs__ico"><svg class="ico" aria-hidden="true"><use href="#i-relogio"/></svg></span><h3>Aberto todos os dias</h3><p>Inclusive domingos e feriados, das 7h às 17h.</p></li>
-      <li><span class="difs__ico"><svg class="ico" aria-hidden="true"><use href="#i-entrega"/></svg></span><h3>Gás e água até você</h3><p>Peça os dois no mesmo atendimento.</p></li>
-    </ol>
-  </div>
-</section>
-
 <!-- ============ ATENDIMENTO + HORÁRIOS ============ -->
 <section class="secao atend" id="atendimento" aria-labelledby="atend-titulo">
   <div class="cx atend__grade">
     <div class="atend__canais">
-      <p class="cab__eyebrow">Atendimento</p>
-      <h2 id="atend-titulo" class="cab__titulo">Fale com a gente.</h2>
+      <p class="cab__eyebrow cab__eyebrow--claro">Atendimento</p>
+      <h2 id="atend-titulo" class="cab__titulo">Fale com nossa equipe pelo WhatsApp.</h2>
 
       <a class="canal canal--wa" href="https://wa.me/5527999292671" data-wa="geral" target="_blank" rel="noopener">
         <span class="canal__ico"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span>
@@ -432,7 +428,7 @@
 <footer class="rodape">
   <div class="cx">
     <div class="rodape__cta">
-      <p class="rodape__frase">Acabou o gás? <span>Peça seu Supergasbras.</span></p>
+      <p class="rodape__frase">Precisando de gás? <span>Faça seu pedido!</span></p>
       <a class="btn btn--pri btn--lg" href="https://wa.me/5527999292671" data-wa="gas" target="_blank" rel="noopener">
         <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir pelo WhatsApp
       </a>
