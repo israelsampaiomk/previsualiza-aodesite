@@ -88,14 +88,7 @@
   var marcarTopo = function () { topo.classList.toggle('is-rolado', window.scrollY > 8); };
   window.addEventListener('scroll', marcarTopo, { passive: true }); marcarTopo();
 
-  // ---- WhatsApp fixo: aparece depois que o botão da primeira dobra sai da tela ----
-  var fixo = document.querySelector('[data-fixo]'), cta = document.getElementById('hero-cta');
-  if (fixo && cta && 'IntersectionObserver' in window) {
-    fixo.classList.add('is-oculto');
-    new IntersectionObserver(function (e) {
-      fixo.classList.toggle('is-oculto', e[0].isIntersecting || e[0].boundingClientRect.top > 0);
-    }).observe(cta);
-  }
+  // (O WhatsApp flutuante .zap fica sempre visível; só CSS, sem script.)
 
   // ---- Pedido rápido: monta a mensagem e abre o WhatsApp ----
   var form = document.getElementById('form-pedido');

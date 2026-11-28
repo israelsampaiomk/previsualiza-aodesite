@@ -18,7 +18,8 @@ window.CONFIG = {
     agua:   'Olá! Vim pelo site da Capixaba Gás e gostaria de consultar a disponibilidade de água mineral.',
     combo:  'Olá! Vim pelo site da Capixaba Gás e gostaria de pedir gás Supergasbras e água mineral.',
     bairro: 'Olá! Vim pelo site da Capixaba Gás e gostaria de consultar se vocês atendem meu bairro.',
-    geral:  'Olá! Conheci o site da Capixaba Gás e gostaria de mais informações.'
+    geral:  'Olá! Conheci o site da Capixaba Gás e gostaria de mais informações.',
+    flutuante: 'Olá! Vim pelo site da Capixaba Gás e gostaria de fazer um pedido.'  // botão verde fixo
   },
 
   // Formulário "Pedido rápido": início da mensagem enviada ao WhatsApp

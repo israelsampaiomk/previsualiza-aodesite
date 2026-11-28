@@ -1,27 +1,26 @@
 /* =================================================================
    TEMA — CAPIXABA GÁS
-   Azul-marinho predominante, laranja nos detalhes e verde só no WhatsApp.
+   Laranja e branco predominantes (identidade de revenda Supergasbras).
+   Verde só no WhatsApp. Sem azul.
    Troque os valores aqui e o site todo muda.
    ================================================================= */
 :root{
-  --marinho:#101D35;         /* cor principal: topo, primeira dobra, títulos */
-  --marinho-2:#16274A;       /* variação para superfícies sobre o marinho */
-  --cinza-escuro:#263449;    /* textos e superfícies escuras secundárias */
-  --laranja:#F59E36;         /* detalhes, botões secundários e destaques */
-  --laranja-esc:#B4630F;     /* laranja para textos pequenos sobre fundo claro */
+  --laranja:#E9470B;         /* cor da marca: primeira dobra, botões, destaques */
+  --laranja-esc:#C93605;     /* hover e textos laranja pequenos sobre fundo claro */
+  --laranja-claro:#FFF0E8;   /* fundos suaves */
   --branco:#FFFFFF;
-  --cinza-claro:#F4F6F9;     /* fundo das seções claras */
-  --linha:#DFE4EC;
-  --texto:#4A5568;
-  --texto-claro:#6B7689;
-  --verde-wa:#20A65A;        /* somente botões de WhatsApp */
-  --verde-wa-esc:#178548;
+  --cinza-claro:#F5F5F5;     /* seções neutras */
+  --escuro:#252525;          /* títulos e rodapé */
+  --texto:#4A4A4A;
+  --texto-claro:#6E6E6E;
+  --linha:#E9E3DF;
+  --verde-wa:#25D366;        /* somente WhatsApp (botão flutuante e ícones) */
 
   --fonte:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 
   --raio:16px;
   --raio-g:26px;
-  --sombra:0 22px 44px -24px rgba(16,29,53,.45);
+  --sombra:0 20px 40px -22px rgba(120,40,0,.35);
   --cx:1200px;
   --topo-h:72px;
 }
