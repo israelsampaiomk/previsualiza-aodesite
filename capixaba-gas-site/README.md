@@ -1,4 +1,5 @@
 # Capixaba Gás — site
+nPrévia publicada em https://capixaba-gas.vercel.app (projeto Vercel `capixaba-gas`, time `sites-e-testes`; publica sozinho a cada push na `main` que mude esta pasta).
 
 Site estático (HTML + CSS + JS, sem build). Independente dos outros sites deste repositório.
 
