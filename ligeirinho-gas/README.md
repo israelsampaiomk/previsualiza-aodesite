@@ -19,7 +19,7 @@ Os números também aparecem escritos no `index.html` (textos visíveis e dados 
 
 ## Mascote e motoboy
 
-Embaixo da tela corre o motoboy da Ligeirinho (`img/motoboy.webp`, ilustração enviada pela empresa, fundo removido), no bloco `.corredor` do `index.html`: ele anda conforme a página rola, trepida e solta linhas de vento. O ratinho (`img/mascote.svg`) aparece só no rodapé.
+Embaixo da tela corre o motoboy da Ligeirinho (`img/motoboy.webp`, ilustração enviada pela empresa, fundo removido), no bloco `.corredor` do `index.html`: ele anda conforme a página rola, trepida e solta linhas de vento. O ratinho (`img/mascote.svg`) não aparece mais na página; é usado só no ícone da aba e na imagem de compartilhamento.
 
 `img/mascote.svg` é um mascote **original** do Ligeirinho (ratinho de boné laranja com botijão e galão). O mesmo desenho está embutido no fim do `index.html` (bloco `.corredor`) para as pernas se mexerem: ele corre na parte de baixo da tela enquanto a página rola, vira para o lado em que está indo e para quando a rolagem para. Com "reduzir movimento" ativado no aparelho, fica parado.
 
