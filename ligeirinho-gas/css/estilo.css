@@ -295,3 +295,18 @@ address{font-style:normal}
 
 /* Contorno branco de adesivo no mascote (logo e corredor) */
 .marca__mascote,.rato{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+
+/* ---------- Motoboy corredor (substitui o ratinho que corria embaixo da tela) ---------- */
+.corredor{width:112px;height:75px}
+@media (min-width:900px){.corredor{width:150px;height:100px}}
+.moto{width:100%;height:100%;overflow:visible;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.moto .roda{transform-box:fill-box;transform-origin:center}
+.moto__corpo{transform-box:view-box;transform-origin:124px 140px}
+.moto__vento,.moto__fumaca{opacity:0;transition:opacity .2s}
+.corredor.is-correndo .roda{animation:gira .45s linear infinite}
+.corredor.is-correndo .moto__corpo{animation:trepida .14s ease-in-out infinite alternate}
+.corredor.is-correndo .moto__vento{opacity:1;animation:vento .35s linear infinite}
+.corredor.is-correndo .moto__fumaca{opacity:1;animation:fumaca .5s ease-out infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes trepida{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes fumaca{from{transform:translateX(0) scale(.8);opacity:.9}to{transform:translateX(-14px) scale(1.3);opacity:0}}

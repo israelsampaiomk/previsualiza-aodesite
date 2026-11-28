@@ -17,7 +17,9 @@ Site estático (HTML + CSS + JS, sem build). Independente dos outros sites deste
 
 Os números também aparecem escritos no `index.html` (textos visíveis e dados para o Google). Ao trocar um número, procure-o nos dois arquivos.
 
-## Mascote
+## Mascote e motoboy
+
+Embaixo da tela corre um motoboy (`img/motoboy.svg`, desenho próprio, com botijão e galão na garupa), embutido no fim do `index.html` (bloco `.corredor`): as rodas giram enquanto a página rola. O ratinho (`img/mascote.svg`) aparece só no rodapé.
 
 `img/mascote.svg` é um mascote **original** do Ligeirinho (ratinho de boné laranja com botijão e galão). O mesmo desenho está embutido no fim do `index.html` (bloco `.corredor`) para as pernas se mexerem: ele corre na parte de baixo da tela enquanto a página rola, vira para o lado em que está indo e para quando a rolagem para. Com "reduzir movimento" ativado no aparelho, fica parado.
 
