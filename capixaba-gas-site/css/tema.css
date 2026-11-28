@@ -1,0 +1,33 @@
+/* =================================================================
+   TEMA — CAPIXABA GÁS
+   Cores tiradas das fotos da empresa: laranja da fachada e da frota,
+   preto do logotipo e amarelo das faixas de segurança do pátio.
+   Troque os valores aqui e o site todo muda.
+   ================================================================= */
+:root{
+  --laranja:#EF7A1E;
+  --laranja-esc:#C95B10;     /* hover e textos laranja sobre fundo claro */
+  --laranja-claro:#FDE3CC;
+
+  --carvao:#17171A;          /* preto do logotipo */
+  --carvao-2:#26262B;
+  --texto:#45454D;
+  --texto-claro:#6B6B74;
+
+  --creme:#FFF7EE;           /* fundo principal */
+  --areia:#F5EADC;
+  --linha:#E9DCCB;
+  --branco:#FFFFFF;
+
+  --amarelo:#F6C21B;         /* faixa de segurança (detalhe) */
+  --verde-wa:#1FAF54;        /* só o ícone/indicador do WhatsApp */
+  --agua:#E6F1FA;
+
+  --fonte:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+
+  --raio:18px;
+  --raio-g:28px;
+  --sombra:0 18px 40px -18px rgba(60,30,5,.28);
+  --cx:1200px;
+  --topo-h:72px;
+}
