@@ -271,20 +271,19 @@ figure{margin:0}
 .rodape small{color:#8E8E8E}
 .rodape__base{padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#8E8E8E}
 
-/* ---------- WhatsApp flutuante (sempre visível) ---------- */
+/* ---------- WhatsApp flutuante (sempre visível, com texto) ---------- */
 .zap{position:fixed;z-index:60;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));
-  width:62px;height:62px;border-radius:50%;background:var(--verde-wa);color:#fff;display:grid;place-items:center;text-decoration:none;
-  box-shadow:0 8px 20px -6px rgba(0,0,0,.35);transition:transform .2s ease;-webkit-tap-highlight-color:transparent}
-.zap .ico{width:34px;height:34px;position:relative}
-.zap::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--verde-wa);z-index:-1}
-.zap:active{transform:scale(.94)}
-@media (hover:hover){.zap:hover{transform:scale(1.06)}}
+  display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 24px 0 18px;border-radius:999px;background:var(--verde-wa);color:#fff;
+  font-weight:800;font-size:16px;line-height:1.15;text-decoration:none;text-shadow:0 1px 2px rgba(0,0,0,.28);
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:transform .2s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+.zap .ico{width:30px;height:30px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.zap:active{transform:scale(.96)}
+@media (hover:hover){.zap:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(0,0,0,.45)}}
 @media (prefers-reduced-motion:no-preference){
-  .zap{animation:zap-entra .5s .8s cubic-bezier(.34,1.4,.64,1) both}
-  .zap::before{animation:zap-pulso 2.8s 1.6s ease-out infinite}
+  .zap{animation:zap-entra .5s .6s cubic-bezier(.34,1.4,.64,1) both,zap-pulso 2.8s 1.6s ease-out infinite}
 }
-@keyframes zap-entra{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
-@keyframes zap-pulso{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(1.55);opacity:0}}
+@keyframes zap-entra{from{opacity:0;transform:translateY(20px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes zap-pulso{0%{box-shadow:0 10px 24px -8px rgba(0,0,0,.4),0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 10px 24px -8px rgba(0,0,0,.4),0 0 0 14px rgba(37,211,102,0)}}
 
 /* =================================================================
    TABLET E CELULAR — experiência própria, não só a versão reduzida
@@ -410,8 +409,9 @@ figure{margin:0}
   .rodape__marca{grid-column:1/-1}
 
   /* WhatsApp flutuante no celular */
-  .zap{width:58px;height:58px;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
-  .zap .ico{width:32px;height:32px}
+  .zap{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));
+    justify-content:center;min-height:56px;padding:0 16px;font-size:15px}
+  .zap .ico{width:26px;height:26px}
 }
 @media (max-width:400px){
   .rodape__grade>div:last-child{grid-column:1/-1}
