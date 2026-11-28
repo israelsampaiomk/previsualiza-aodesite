@@ -310,3 +310,12 @@ address{font-style:normal}
 @keyframes gira{to{transform:rotate(360deg)}}
 @keyframes trepida{from{transform:translateY(0)}to{transform:translateY(-2px)}}
 @keyframes fumaca{from{transform:translateX(0) scale(.8);opacity:.9}to{transform:translateX(-14px) scale(1.3);opacity:0}}
+
+/* ---------- Motoboy (imagem) que corre embaixo da tela ---------- */
+.corredor{width:96px;height:88px}
+@media (min-width:900px){.corredor{width:140px;height:128px}}
+.corredor__vira{position:relative}
+.moto-img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(0,0,0,.25));transform-origin:50% 95%}
+.corredor .moto__vento{position:absolute;left:-30%;top:34%;width:40%;height:auto;opacity:0;transition:opacity .2s}
+.corredor.is-correndo .moto-img{animation:trepida .14s ease-in-out infinite alternate}
+.corredor.is-correndo .moto__vento{opacity:1;animation:vento .35s linear infinite}
