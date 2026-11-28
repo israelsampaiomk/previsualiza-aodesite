@@ -1,6 +1,6 @@
 # Ligeirinho Gás e Água Mineral — site
 
-Prévia: https://ligeirinho-gas.vercel.app (projeto Vercel `ligeirinho-gas`, time `sites-e-testes`; publica sozinho a cada push na `main` que mude esta pasta).
+Prévia: https://ligeirinhogas.vercel.app (também https://ligeirinho-gas-ten.vercel.app; o nome `ligeirinho-gas.vercel.app` já pertence a outra conta. projeto Vercel `ligeirinho-gas`, time `sites-e-testes`; publica sozinho a cada push na `main` que mude esta pasta).
 
 Site estático (HTML + CSS + JS, sem build). Independente dos outros sites deste repositório.
 
