@@ -12,14 +12,17 @@ Site estático (HTML + CSS + JS, sem build). Independente dos outros sites deste
 | Cores e fonte | `css/tema.css` |
 | Layout e componentes | `css/estilo.css` |
 | Textos e seções | `index.html` |
-| Comportamento (links, mapa, "Aberto agora", menu) | `js/site.js` |
+| Comportamento (links, mapa, "Aberto agora", menu, pedido rápido) | `js/site.js` |
+| Bairros atendidos | lista `data-bairros` no `index.html` (e `areaServed` nos dados para o Google) |
 | Imagens | `img/` |
 
 Os números também aparecem escritos no `index.html` (textos visíveis e dados para o Google). Ao trocar um número, procure-o nos dois arquivos.
 
+O formulário "Pedido rápido" não salva nada: monta a mensagem (produto, bairro e observações) e abre o WhatsApp. As sugestões do campo Bairro vêm da própria lista de bairros.
+
 ## Imagens
 
-- `botijao-supergasbras.webp`: botijão da primeira dobra (imagem ilustrativa, fundo transparente).
+- `botijao-supergasbras.webp`, `cilindro-supergasbras.webp`: botijões da primeira dobra (imagens ilustrativas, fundo transparente).
 - `mascote.webp`, `logo-texto.webp`: mascote e nome, recortados do logotipo enviado pela empresa.
 - `fachada.webp`, `frota.webp`, `estoque.webp` (+ versões `-sm`): fotos reais enviadas pela empresa.
 - `agua-mineral.webp`: galão ilustrativo (sem marca).
@@ -32,5 +35,6 @@ Os números também aparecem escritos no `index.html` (textos visíveis e dados 
 
 ## Pendente de confirmação com a empresa
 
-- Marcas de água mineral, tamanhos, preços, formas de pagamento e área de entrega (o site orienta consultar pelo WhatsApp).
+- Marcas de água mineral, tamanhos, preços e formas de pagamento (o site orienta consultar pelo WhatsApp).
+- Os 21 bairros são "alguns dos bairros atendidos"; outras regiões são consultadas pelo WhatsApp.
 - Nota e avaliações do Google (não incluídas).

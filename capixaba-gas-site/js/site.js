@@ -97,6 +97,32 @@
     }).observe(cta);
   }
 
+  // ---- Pedido rápido: monta a mensagem e abre o WhatsApp ----
+  var form = document.getElementById('form-pedido');
+  if (form) {
+    // Sugestões do campo "Bairro" vêm da lista da seção #bairros (uma fonte só)
+    var lista = document.getElementById('lista-bairros');
+    document.querySelectorAll('[data-bairros] li').forEach(function (li) {
+      var o = document.createElement('option'); o.value = li.textContent.trim(); lista.appendChild(o);
+    });
+    var bairro = form.querySelector('#f-bairro'), erro = form.querySelector('#f-bairro-erro');
+    bairro.addEventListener('input', function () {
+      if (bairro.value.trim()) { bairro.removeAttribute('aria-invalid'); erro.hidden = true; }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var produto = (form.querySelector('input[name="produto"]:checked') || {}).value || 'Gás Supergasbras';
+      var b = bairro.value.trim(), obs = form.querySelector('#f-obs').value.trim();
+      if (!b) { bairro.setAttribute('aria-invalid', 'true'); erro.hidden = false; bairro.focus(); return; }
+      var msg = C.pedidoRapido + '\n\nProduto: ' + produto + '\nBairro: ' + b + (obs ? '\nInformações: ' + obs : '');
+      var url = 'https://wa.me/' + C.whatsapp.numero + '?text=' + encodeURIComponent(msg);
+      // (sem 'noopener' na chamada: com ele o navegador devolve null e não dá para detectar bloqueio)
+      var janela = window.open(url, '_blank');
+      if (janela) janela.opener = null;
+      else window.location.href = url;   // bloqueador de pop-up: abre na mesma aba
+    });
+  }
+
   // ---- Ano no rodapé ----
   document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

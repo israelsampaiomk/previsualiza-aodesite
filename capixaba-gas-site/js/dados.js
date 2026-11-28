@@ -1,7 +1,7 @@
 /* =================================================================
-   DADOS DA CAPIXABA GÁS — edite apenas este arquivo para trocar
-   telefones, mensagens, horários e endereço em todo o site.
-   (Cores e fontes: css/tema.css · Imagens: pasta img/)
+   DADOS DA CAPIXABA GÁS — edite este arquivo para trocar telefones,
+   mensagens, horários e endereço em todo o site.
+   (Cores: css/tema.css · Imagens: img/ · Bairros: seção #bairros do index.html)
    ================================================================= */
 window.CONFIG = {
   nome: 'Capixaba Gás',
@@ -12,12 +12,17 @@ window.CONFIG = {
   // Telefone fixo: SOMENTE ligações (não é WhatsApp).
   telefone: { e164: '+552732003363', exibicao: '(27) 3200-3363' },
 
-  // Mensagens automáticas de cada botão de WhatsApp
+  // Mensagens automáticas de cada botão de WhatsApp (data-wa="...")
   mensagens: {
-    gas:   'Olá! Vim pelo site da Capixaba Gás e gostaria de fazer um pedido de gás Supergasbras.',
-    agua:  'Olá! Vim pelo site da Capixaba Gás e gostaria de consultar a disponibilidade de água mineral.',
-    geral: 'Olá! Conheci o site da Capixaba Gás e gostaria de mais informações.'
+    gas:    'Olá! Vim pelo site da Capixaba Gás e gostaria de fazer um pedido de gás Supergasbras.',
+    agua:   'Olá! Vim pelo site da Capixaba Gás e gostaria de consultar a disponibilidade de água mineral.',
+    combo:  'Olá! Vim pelo site da Capixaba Gás e gostaria de pedir gás Supergasbras e água mineral.',
+    bairro: 'Olá! Vim pelo site da Capixaba Gás e gostaria de consultar se vocês atendem meu bairro.',
+    geral:  'Olá! Conheci o site da Capixaba Gás e gostaria de mais informações.'
   },
+
+  // Formulário "Pedido rápido": início da mensagem enviada ao WhatsApp
+  pedidoRapido: 'Olá! Vim pelo site da Capixaba Gás e gostaria de fazer um pedido.',
 
   endereco: {
     rua: 'Rodovia Serafim Derenzi, 10212',
