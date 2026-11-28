@@ -19,7 +19,7 @@ Os números também aparecem escritos no `index.html` (textos visíveis e dados 
 
 ## Mascote
 
-`img/mascote.svg` é um mascote **original** da Ligeirinho (ratinho de boné laranja com botijão e galão). O mesmo desenho está embutido no fim do `index.html` (bloco `.corredor`) para as pernas se mexerem: ele corre na parte de baixo da tela enquanto a página rola, vira para o lado em que está indo e para quando a rolagem para. Com "reduzir movimento" ativado no aparelho, fica parado.
+`img/mascote.svg` é um mascote **original** do Ligeirinho (ratinho de boné laranja com botijão e galão). O mesmo desenho está embutido no fim do `index.html` (bloco `.corredor`) para as pernas se mexerem: ele corre na parte de baixo da tela enquanto a página rola, vira para o lado em que está indo e para quando a rolagem para. Com "reduzir movimento" ativado no aparelho, fica parado.
 
 O adesivo/logotipo atual da loja usa o personagem Speedy Gonzales (Warner Bros.), que não foi usado no site.
 

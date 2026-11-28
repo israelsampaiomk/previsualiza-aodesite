@@ -1,5 +1,5 @@
-<svg class="rato" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Mascote da Ligeirinho Gás e Água Mineral">
-  <!-- Mascote original da Ligeirinho: ratinho de boné laranja correndo com gás e água -->
+<svg class="rato" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Mascote do Ligeirinho Gás e Água Mineral">
+  <!-- Mascote original do Ligeirinho: ratinho de boné laranja correndo com gás e água -->
   <ellipse class="rato__sombra" cx="96" cy="190" rx="62" ry="5" fill="#000000" opacity=".14"/>
   <g class="rato__vento" stroke="#D33100" stroke-width="4" stroke-linecap="round"><path d="M10 136h22"/><path d="M2 152h24" opacity=".6"/><path d="M16 120h14" opacity=".4"/></g>
   <g class="rato__corpo">

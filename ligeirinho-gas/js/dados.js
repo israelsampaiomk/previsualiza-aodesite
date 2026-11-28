@@ -1,5 +1,5 @@
 /* =================================================================
-   DADOS DA LIGEIRINHO GÁS E ÁGUA MINERAL
+   DADOS DO LIGEIRINHO GÁS E ÁGUA MINERAL
    Edite aqui para trocar WhatsApp, telefone, mensagens, endereço e
    horários em todo o site.  (Cores: css/tema.css · Imagens: img/)
    ================================================================= */
@@ -11,10 +11,10 @@ window.CONFIG = {
 
   // Mensagem de cada botão de WhatsApp (atributo data-wa="...")
   mensagens: {
-    gas:   'Olá! Vim pelo site da Ligeirinho e gostaria de pedir gás Supergasbras.',
-    agua:  'Olá! Vim pelo site da Ligeirinho e gostaria de pedir água mineral.',
-    combo: 'Olá! Vim pelo site da Ligeirinho e gostaria de pedir gás Supergasbras e água mineral.',
-    geral: 'Olá! Vim pelo site da Ligeirinho Gás e Água Mineral e gostaria de fazer um pedido.'
+    gas:   'Olá! Vim pelo site do Ligeirinho e gostaria de pedir gás Supergasbras.',
+    agua:  'Olá! Vim pelo site do Ligeirinho e gostaria de pedir água mineral.',
+    combo: 'Olá! Vim pelo site do Ligeirinho e gostaria de pedir gás Supergasbras e água mineral.',
+    geral: 'Olá! Vim pelo site do Ligeirinho Gás e Água Mineral e gostaria de fazer um pedido.'
   },
 
   endereco: {
