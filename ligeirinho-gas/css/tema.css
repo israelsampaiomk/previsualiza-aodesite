@@ -1,29 +1,32 @@
 /* =================================================================
    TEMA — LIGEIRINHO GÁS E ÁGUA MINERAL
-   Vermelho (energia, marca do gás) + branco (leveza) + azul-marinho
-   (contraste). Verde somente no WhatsApp. Troque aqui e o site todo muda.
+   Identidade do letreiro da revenda (Supergasbras): fundo preto,
+   "Ligeirinho" em laranja e textos em branco.
+   Laranja = cor principal · preto e branco = equilíbrio ·
+   amarelo = só pequenos detalhes · cinza = elementos neutros.
+   Verde somente no WhatsApp. Troque aqui e o site todo muda.
    ================================================================= */
 :root{
-  --vermelho:#D7192A;
-  --vermelho-esc:#A9101E;
-  --vermelho-claro:#FDEEEF;
-  --marinho:#13213D;
-  --marinho-2:#1D2F55;
-  --texto:#1B2234;
-  --texto-2:#596174;
-  --linha:#E6E8EE;
-  --suave:#F5F6F9;
-  --creme:#FFF8F6;
+  --laranja:#D33100;           /* cor principal: destaques, botões, grafismos */
+  --laranja-esc:#A82700;       /* hover dos botões laranja */
+  --laranja-claro:#FFF1EB;     /* fundos suaves */
+  --preto:#000000;             /* cabeçalho, diferenciais, rodapé, títulos */
+  --preto-2:#1C1C1C;           /* hover dos botões pretos, cartões sobre preto */
+  --amarelo:#FFBE00;           /* somente pequenos detalhes */
   --branco:#FFFFFF;
-  --dourado:#C9A548;           /* detalhe do botijão */
+  --texto:#141414;
+  --texto-2:#5E5E5E;           /* cinza: texto secundário */
+  --linha:#E6E6E6;             /* cinza: bordas */
+  --suave:#F4F4F4;             /* cinza: fundos neutros */
+  --creme:#FAFAFA;             /* fundo neutro da seção "A empresa" */
   --verde-wa:#25D366;
   --verde-wa-esc:#1B9E4E;
 
   --f-tit:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
   --f-txt:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 
-  --sombra-s:0 6px 18px -10px rgba(19,33,61,.25);
-  --sombra:0 22px 48px -24px rgba(19,33,61,.35);
+  --sombra-s:0 6px 18px -10px rgba(0,0,0,.22);
+  --sombra:0 22px 48px -24px rgba(0,0,0,.34);
   --raio:16px;
   --raio-g:24px;
   --cx:1180px;
