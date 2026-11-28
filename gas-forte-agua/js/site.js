@@ -44,11 +44,6 @@
       io.observe(el);
     });
 
-    // Botão flutuante: some enquanto a primeira dobra (que já tem botões) está na tela
-    new IntersectionObserver(function (e) {
-      zap.classList.toggle('oculto', e[0].isIntersecting);
-    }, { threshold: 0.35 }).observe(hero);
-
     // Menu: destaca a seção atual
     var links = {};
     menu.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });

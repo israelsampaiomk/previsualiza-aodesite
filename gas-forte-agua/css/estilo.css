@@ -412,3 +412,17 @@ p{margin:0}
   .sobre__texto .cab__pre,.sobre__texto h2{text-align:center}
 }
 @media (max-width:360px){.bairros__lista{grid-template-columns:1fr}}
+/* WhatsApp flutuante com texto, sempre visível ao rolar */
+.zap{height:58px;padding:0 22px 0 16px;gap:10px;font-size:1rem;letter-spacing:.005em}
+.zap__txt{max-width:none;overflow:visible}
+.zap svg{width:28px;height:28px}
+@media (hover:hover){.zap:hover{transform:translateY(-3px);box-shadow:0 16px 32px -8px rgba(0,0,0,.45)}.zap:hover .zap__txt{max-width:none;padding-right:0}}
+@media (max-width:560px){
+  .zap{left:14px;right:14px;justify-content:center;height:54px;padding:0 16px;font-size:.98rem}
+  .zap svg{width:26px;height:26px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .rodape{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+@media (max-width:340px){.zap{font-size:.9rem;gap:8px}}
+@media (min-width:561px){.rodape{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+@media (max-width:560px){body{padding-bottom:0}.rodape{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
