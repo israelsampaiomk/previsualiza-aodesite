@@ -255,16 +255,16 @@ address{font-style:normal}
 .corredor.is-volta .corredor__vira{transform:scaleX(-1)}
 .rato{width:100%;height:100%;overflow:visible}
 .rato .perna{transform-box:view-box}
-.rato .perna--t{transform-origin:82px 148px}
-.rato .perna--f{transform-origin:106px 148px}
+.rato .perna--t{transform-origin:78px 140px}
+.rato .perna--f{transform-origin:100px 142px}
 .rato__corpo{transform-box:view-box;transform-origin:100px 190px}
 .rato__vento{opacity:0;transition:opacity .2s}
-.rato__rabo{transform-box:view-box;transform-origin:70px 142px;animation:rabo 1.8s ease-in-out infinite}
+.rato__rabo{transform-box:view-box;transform-origin:64px 130px;animation:rabo 1.8s ease-in-out infinite}
 .corredor.is-correndo .rato__vento{opacity:1;animation:vento .35s linear infinite}
 .corredor.is-correndo .perna--f{animation:passo .32s ease-in-out infinite alternate}
 .corredor.is-correndo .perna--t{animation:passo .32s ease-in-out infinite alternate-reverse}
 .corredor.is-correndo .rato__corpo{animation:pulinho .16s ease-in-out infinite alternate}
-@keyframes passo{from{transform:rotate(-26deg)}to{transform:rotate(24deg)}}
+@keyframes passo{from{transform:rotate(-20deg)}to{transform:rotate(18deg)}}
 @keyframes pulinho{from{transform:translateY(0) rotate(3deg)}to{transform:translateY(-5px) rotate(5deg)}}
 @keyframes vento{from{transform:translateX(0)}to{transform:translateX(-10px)}}
 @keyframes rabo{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
@@ -290,3 +290,6 @@ address{font-style:normal}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .revela{opacity:1;transform:none}
 }
+
+/* Contorno branco de adesivo no mascote (logo e corredor) */
+.marca__mascote,.rato{filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 4px 6px rgba(0,0,0,.18))}
