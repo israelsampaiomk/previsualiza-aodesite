@@ -1,0 +1,277 @@
+/**
+ * ============================================================
+ *  MARACANÃ GASES — DADOS DO SITE
+ * ============================================================
+ *  Este é o ÚNICO arquivo que precisa ser editado para trocar
+ *  textos comerciais, telefones, WhatsApps, endereços, produtos,
+ *  redes sociais e cores.
+ *
+ *  Itens marcados com `confirmed: false` ainda precisam ser
+ *  aprovados pelo proprietário e NÃO aparecem no site até que
+ *  sejam marcados como `confirmed: true`.
+ * ============================================================
+ */
+
+export type Phone = {
+  /** Como o número aparece na tela */
+  display: string;
+  /** Número completo para o link tel: (com +55) */
+  tel: string;
+};
+
+export type Hours = {
+  /** Ex.: "Segunda a sexta" */
+  days: string;
+  /** Ex.: "8h às 19h" */
+  time: string;
+};
+
+export type Unit = {
+  id: string;
+  /** Nome completo da unidade */
+  name: string;
+  /** Nome curto usado no botão flutuante */
+  shortName: string;
+  city: string;
+  neighborhood: string;
+  street: string;
+  state: string;
+  phones: Phone[];
+  /** Número do WhatsApp no formato internacional, só dígitos */
+  whatsapp: string;
+  /** Mensagem automática que já aparece digitada no WhatsApp */
+  whatsappMessage: string;
+  instagram?: string;
+  hours?: { confirmed: boolean; source: string; items: Hours[] };
+};
+
+export type Product = {
+  id: string;
+  name: string;
+  description: string;
+  /** Ilustração (ver src/components/illustrations.ts) */
+  illustration: 'stove' | 'cylinder' | 'water';
+  /** Texto usado na mensagem do WhatsApp ao pedir este produto */
+  orderLabel: string;
+  confirmed: boolean;
+};
+
+export const business = {
+  name: 'Maracanã Gases',
+  tagline: 'Revendedora Liquigás',
+  region: 'Cariacica e Vila Velha — ES',
+
+  /** Site de demonstração: mantém a página fora do Google até aprovação */
+  demo: true,
+
+  seo: {
+    title: 'Maracanã Gases | Gás e Água em Cariacica e Vila Velha',
+    description:
+      'Conheça a Maracanã Gases. Encontre nossas unidades em Cariacica e Vila Velha e faça seu pedido diretamente pelo WhatsApp.',
+    ogImage: '/img/og-maracana-gases.jpg',
+  },
+
+  logo: {
+    src: '/img/logo-maracana-gases.webp',
+    alt: 'Logotipo da Maracanã Gases',
+  },
+
+  /**
+   * Paleta. Baseada no logotipo da empresa (verde-escuro + verde-limão),
+   * no letreiro amarelo da fachada de Cariacica e nas artes publicadas
+   * no Instagram (@maracanagases e @maracanagases.gaivotas).
+   * O verde de referência da Liquigás (#006F4D) fica disponível para detalhes.
+   * Estas cores viram variáveis CSS (--c-*) automaticamente.
+   */
+  colors: {
+    green900: '#072A17',
+    green800: '#0A3D21',
+    green700: '#0F5A2E',
+    green600: '#18733C',
+    lime: '#8DC63F',
+    limeSoft: '#EAF5DC',
+    yellow: '#FFD21F',
+    yellowDeep: '#F2B705',
+    liquigas: '#006F4D',
+    cream: '#F7F5EE',
+    sand: '#EFEBDD',
+    ink: '#14211A',
+    muted: '#56635B',
+    line: '#DCE3D9',
+    whatsapp: '#25D366',
+    whatsappDeep: '#12813F',
+  },
+
+  hero: {
+    eyebrow: 'Revendedora Liquigás · Cariacica e Vila Velha',
+    titleLead: 'Precisou de gás?',
+    titleRest: 'A Maracanã Gases está pronta para atender você!',
+    subtitle:
+      'Gás e água com praticidade e atendimento próximo. Escolha uma de nossas unidades e faça seu pedido pelo WhatsApp.',
+    image: {
+      src: '/img/entrega-maracana-gases-1024.webp',
+      srcSmall: '/img/entrega-maracana-gases-640.webp',
+      alt: 'Ilustração de entregador da Maracanã Gases em uma moto com carretinha levando galões de água e botijão de gás por uma rua residencial',
+      width: 1024,
+      height: 1024,
+    },
+  },
+
+  products: [
+    {
+      id: 'gas-de-cozinha',
+      name: 'Gás de cozinha',
+      description:
+        'Gás Liquigás para o dia a dia da sua cozinha. Chame a unidade e peça a troca do seu botijão vazio.',
+      illustration: 'stove',
+      orderLabel: 'gás de cozinha',
+      confirmed: true,
+    },
+    {
+      id: 'botijao-p13',
+      name: 'Botijão de gás P13',
+      description:
+        'O botijão de 13 kg, tamanho mais usado nas casas. Consulte a unidade sobre troca ou compra do botijão.',
+      illustration: 'cylinder',
+      orderLabel: 'botijão de gás P13',
+      confirmed: true,
+    },
+    {
+      id: 'agua-mineral',
+      name: 'Água mineral',
+      description:
+        'Galão de água mineral para casa ou empresa. Marcas e tamanhos conforme a disponibilidade de cada unidade.',
+      illustration: 'water',
+      orderLabel: 'água mineral',
+      confirmed: true,
+    },
+  ] satisfies Product[],
+
+  /**
+   * Diferenciais — somente fatos confirmados.
+   * Não incluir anos de experiência, prazos de entrega ou garantias
+   * sem aprovação do proprietário.
+   */
+  differentials: [
+    {
+      icon: 'store',
+      title: 'Três unidades de atendimento',
+      text: 'Maracanã, em Cariacica, e Gaivotas e Aribiri, em Vila Velha.',
+    },
+    {
+      icon: 'tap',
+      title: 'Pedido sem complicação',
+      text: 'Escolha a unidade, toque no botão e a mensagem já vai pronta.',
+    },
+    {
+      icon: 'chat',
+      title: 'Atendimento pelo WhatsApp',
+      text: 'Cada unidade tem o seu próprio número para falar direto com você.',
+    },
+    {
+      icon: 'drop',
+      title: 'Gás e água',
+      text: 'Opções de gás e água conforme a disponibilidade de cada unidade.',
+    },
+  ],
+
+  units: [
+    {
+      id: 'maracana',
+      name: 'Maracanã Gases — Cariacica',
+      shortName: 'Maracanã',
+      city: 'Cariacica',
+      neighborhood: 'Maracanã',
+      street: 'Av. Alice Coutinho, nº 1815',
+      state: 'ES',
+      phones: [
+        { display: '(27) 99915-3434', tel: '+5527999153434' },
+        { display: '(27) 3336-6052', tel: '+552733366052' },
+      ],
+      whatsapp: '5527999153434',
+      whatsappMessage: 'Olá! Gostaria de fazer um pedido na unidade Maracanã, em Cariacica.',
+    },
+    {
+      id: 'gaivotas',
+      name: 'Maracanã Gases — Gaivotas',
+      shortName: 'Gaivotas',
+      city: 'Vila Velha',
+      neighborhood: 'Praia das Gaivotas',
+      street: 'Rua Trinta e Sete, nº 15',
+      state: 'ES',
+      phones: [{ display: '(27) 97400-1090', tel: '+5527974001090' }],
+      whatsapp: '5527974001090',
+      whatsappMessage: 'Olá! Gostaria de fazer um pedido na unidade Gaivotas, em Vila Velha.',
+      instagram: 'https://www.instagram.com/maracanagases.gaivotas/',
+      hours: {
+        // Horário publicado no Instagram da unidade. Mude para `true`
+        // depois que o proprietário confirmar, e ele aparecerá no card.
+        confirmed: false,
+        source: 'Post "Horário de funcionamento da semana" — @maracanagases.gaivotas',
+        items: [
+          { days: 'Segunda a sexta', time: '8h às 19h' },
+          { days: 'Sábado', time: '8h às 18h' },
+          { days: 'Domingo', time: '8h às 12h' },
+        ],
+      },
+    },
+    {
+      id: 'aribiri',
+      name: 'Maracanã Gases — Aribiri',
+      shortName: 'Aribiri',
+      city: 'Vila Velha',
+      neighborhood: 'Aribiri',
+      street: 'Av. Jerônimo Monteiro, nº 2528',
+      state: 'ES',
+      phones: [
+        { display: '(27) 99577-4545', tel: '+5527995774545' },
+        // Segundo número: só ligação, sem botão de WhatsApp até confirmação.
+        { display: '(27) 9995-5747', tel: '+552799955747' },
+      ],
+      whatsapp: '5527995774545',
+      whatsappMessage: 'Olá! Gostaria de fazer um pedido na unidade Aribiri, em Vila Velha.',
+    },
+  ] satisfies Unit[],
+
+  social: [
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      handle: '@maracanagases',
+      url: 'https://www.instagram.com/maracanagases/',
+      icon: 'instagram',
+    },
+    {
+      id: 'instagram-gaivotas',
+      label: 'Instagram Gaivotas',
+      handle: '@maracanagases.gaivotas',
+      url: 'https://www.instagram.com/maracanagases.gaivotas/',
+      icon: 'instagram',
+    },
+    {
+      id: 'facebook',
+      label: 'Facebook',
+      handle: 'maracanagas',
+      url: 'https://www.facebook.com/maracanagas/',
+      icon: 'facebook',
+    },
+  ],
+
+  storePhoto: {
+    src: '/img/fachada-maracana-cariacica-1365.webp',
+    srcSmall: '/img/fachada-maracana-cariacica-760.webp',
+    alt: 'Fachada da unidade Maracanã, em Cariacica, com o letreiro amarelo "Maracanã Gás" pintado na parede cinza e verde',
+    width: 1365,
+    height: 768,
+    caption: 'Unidade Maracanã — Cariacica',
+  },
+
+  nav: [
+    { label: 'Produtos', href: '#produtos' },
+    { label: 'Unidades', href: '#unidades' },
+    { label: 'Diferenciais', href: '#diferenciais' },
+    { label: 'Contato', href: '#contato' },
+  ],
+};
+
+export type Business = typeof business;
