@@ -20,7 +20,14 @@ export const Products = (): string => {
         .map(
           (p, i) => `
       <article class="product-card reveal" style="--i:${i}" aria-labelledby="produto-${p.id}">
-        <div class="product-art">${productArt(p.illustration)}</div>
+        <div class="product-art${p.image ? ' product-art--photo' : ''}">
+          ${
+            p.image
+              ? `<img src="${p.image.src}" alt="${esc(p.image.alt)}" width="${p.image.width}" height="${p.image.height}" loading="lazy" decoding="async" />`
+              : productArt(p.illustration)
+          }
+          ${'tag' in p && p.tag ? `<span class="product-tag">${esc(p.tag)}</span>` : ''}
+        </div>
         <div class="product-body">
           <h3 id="produto-${p.id}">${esc(p.name)}</h3>
           <p>${esc(p.description)}</p>

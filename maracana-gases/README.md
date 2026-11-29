@@ -20,6 +20,7 @@ Site de uma página da **Maracanã Gases** (revendedora Liquigás), com três un
 | Estilos | `src/styles/main.css` |
 | Interações (menu, janela do WhatsApp, animações) | `src/main.ts` |
 | Imagens | `public/img/` |
+| Faixa "Revendedora Liquigás" (texto, logotipo, imagem) | `liquigas` em `src/config/business.ts` e `src/components/Liquigas.ts` |
 
 Itens com `confirmed: false` no arquivo de configuração **não aparecem** no site até serem confirmados.
 
@@ -51,8 +52,8 @@ Não é preciso variável de ambiente, banco de dados nem volume.
 
 - **Horário das unidades.** O horário da Gaivotas (seg–sex 8h–19h, sáb 8h–18h, dom 8h–12h) foi publicado no Instagram da unidade e já está no arquivo, mas escondido (`confirmed: false`). Faltam os horários da Maracanã e da Aribiri.
 - **Segundo telefone da Aribiri, (27) 9995-5747.** Tem só 8 dígitos. Celular no ES costuma ter 9 (talvez seja (27) 99995-5747). Por enquanto aparece só como telefone, sem botão de WhatsApp.
-- **Produtos.** Estão no site: gás de cozinha, botijão P13 e água mineral. P45, outras marcas de água (o Instagram da Gaivotas mostra Pedra Azul), acessórios e vale-gás só entram depois de confirmados.
+- **Produtos.** Estão no site: gás de cozinha P13, gás P45 e água mineral. Outras marcas de água (o Instagram da Gaivotas mostra Pedra Azul), acessórios e vale-gás só entram depois de confirmados. Confirmar se **as três unidades** vendem o P45.
 - **Entrega.** A ilustração mostra uma entrega, mas o texto não promete entrega, prazo nem área de atendimento.
-- **Fotos.** Só existe foto real da fachada da Maracanã (Cariacica). Fotos da Gaivotas e da Aribiri, e fotos reais dos produtos, melhorariam o site.
-- **Uso da marca Liquigás.** O site se apresenta como "revendedora Liquigás", sem o logotipo oficial. Se a Liquigás fornecer material de revenda autorizada, o selo pode entrar.
+- **Fotos.** As fotos dos produtos e a imagem do entregador com os botijões foram enviadas pelo cliente. A foto do P13 é pequena (129 px) e mostra a marca antiga "Liquigás Petrobras"; uma foto maior com a marca atual deixaria o card mais nítido. Só existe foto real da fachada da Maracanã (Cariacica); fotos da Gaivotas e da Aribiri melhorariam o site.
+- **Uso da marca Liquigás.** O logotipo e a imagem do entregador da Liquigás aparecem no selo da primeira dobra e na faixa "Gás Liquigás nas três unidades". Antes de virar o site oficial, confirmar que a revenda pode usar esse material (normalmente vem do kit de comunicação da distribuidora).
 - O site não traz preços, promoções, avaliações nem anos de experiência.

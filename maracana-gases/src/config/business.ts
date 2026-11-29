@@ -49,8 +49,12 @@ export type Product = {
   id: string;
   name: string;
   description: string;
+  /** Foto do produto (em public/img). Se não houver, usa a ilustração. */
+  image?: { src: string; alt: string; width: number; height: number };
   /** Ilustração (ver src/components/illustrations.ts) */
   illustration: 'stove' | 'cylinder' | 'water';
+  /** Selo curto no canto da foto (ex.: "13 kg") */
+  tag?: string;
   /** Texto usado na mensagem do WhatsApp ao pedir este produto */
   orderLabel: string;
   confirmed: boolean;
@@ -119,21 +123,35 @@ export const business = {
 
   products: [
     {
-      id: 'gas-de-cozinha',
-      name: 'Gás de cozinha',
+      id: 'botijao-p13',
+      name: 'Gás de cozinha P13',
       description:
-        'Gás Liquigás para o dia a dia da sua cozinha. Chame a unidade e peça a troca do seu botijão vazio.',
-      illustration: 'stove',
-      orderLabel: 'gás de cozinha',
+        'O botijão de 13 kg, o mais usado nas casas. Chame a unidade e peça a troca do seu botijão vazio ou a compra de um novo.',
+      image: {
+        src: '/img/produto-botijao-p13.webp',
+        alt: 'Botijão de gás P13 Liquigás',
+        width: 129,
+        height: 181,
+      },
+      illustration: 'cylinder',
+      tag: '13 kg',
+      orderLabel: 'gás de cozinha P13',
       confirmed: true,
     },
     {
-      id: 'botijao-p13',
-      name: 'Botijão de gás P13',
+      id: 'botijao-p45',
+      name: 'Gás P45',
       description:
-        'O botijão de 13 kg, tamanho mais usado nas casas. Consulte a unidade sobre troca ou compra do botijão.',
+        'O cilindro de 45 kg, para quem usa mais gás: comércios, restaurantes, condomínios e casas com maior consumo.',
+      image: {
+        src: '/img/produto-botijao-p45.webp',
+        alt: 'Cilindro de gás P45',
+        width: 115,
+        height: 361,
+      },
       illustration: 'cylinder',
-      orderLabel: 'botijão de gás P13',
+      tag: '45 kg',
+      orderLabel: 'gás P45',
       confirmed: true,
     },
     {
@@ -141,6 +159,12 @@ export const business = {
       name: 'Água mineral',
       description:
         'Galão de água mineral para casa ou empresa. Marcas e tamanhos conforme a disponibilidade de cada unidade.',
+      image: {
+        src: '/img/produto-agua-mineral.webp',
+        alt: 'Galão de água mineral azul',
+        width: 279,
+        height: 496,
+      },
       illustration: 'water',
       orderLabel: 'água mineral',
       confirmed: true,
@@ -264,6 +288,20 @@ export const business = {
     width: 1365,
     height: 768,
     caption: 'Unidade Maracanã — Cariacica',
+  },
+
+  /** Faixa "Revendedora Liquigás" (imagens fornecidas pelo cliente) */
+  liquigas: {
+    logo: { src: '/img/logo-liquigas.webp', alt: 'Liquigás', width: 360, height: 110 },
+    image: {
+      src: '/img/revendedora-liquigas.webp',
+      alt: 'Entregador de uniforme ao lado de botijões Liquigás de vários tamanhos',
+      width: 462,
+      height: 435,
+    },
+    title: 'Gás Liquigás nas três unidades',
+    text: 'A Maracanã Gases é revendedora Liquigás. Do botijão de cozinha ao cilindro P45, escolha a unidade mais perto de você e peça pelo WhatsApp.',
+    points: ['Botijão P13 para a sua casa', 'Cilindro P45 para quem usa mais gás', 'Água mineral para casa ou empresa'],
   },
 
   nav: [

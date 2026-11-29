@@ -436,12 +436,10 @@ p { text-wrap: pretty; }
   line-height: 1.15;
   box-shadow: 0 18px 30px -16px rgba(0, 0, 0, 0.45);
 }
-.hero-badge .icon {
-  width: 38px; height: 38px;
-  padding: 8px;
-  border-radius: 12px;
-  background: var(--c-lime-soft);
-  color: var(--c-green-700);
+.hero-badge img {
+  width: 112px;
+  height: auto;
+  border-radius: 10px;
 }
 .hero-badge span { display: flex; flex-direction: column; }
 .hero-badge strong { font-family: var(--f-display); font-size: 1.05rem; font-weight: 800; color: var(--c-green-800); }
@@ -509,7 +507,25 @@ p { text-wrap: pretty; }
     radial-gradient(70% 80% at 50% 45%, #fff 0%, transparent 70%),
     var(--c-lime-soft);
 }
-.product-art .art { width: auto; height: 100%; transition: scale 0.45s var(--ease-out); }
+.product-art { position: relative; }
+.product-art .art,
+.product-art img { width: auto; height: 100%; transition: scale 0.45s var(--ease-out); }
+.product-art--photo { height: 210px; padding-block: 1.25rem; }
+/* fotos com fundo branco se misturam ao fundo verde-claro */
+.product-art--photo img { height: 160px; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+.product-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--c-green-800);
+  color: #fff;
+  font-family: var(--f-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
 .product-body {
   display: flex;
   flex: 1;
@@ -524,7 +540,8 @@ p { text-wrap: pretty; }
 
 @media (hover: hover) {
   .product-card:hover { translate: 0 -6px; box-shadow: var(--shadow-lift); border-color: #C9DDB4; }
-  .product-card:hover .art { scale: 1.05; }
+  .product-card:hover .art,
+  .product-card:hover .product-art img { scale: 1.05; }
 }
 
 .product-note {
@@ -548,6 +565,7 @@ p { text-wrap: pretty; }
   .product-card { flex-direction: row; }
   .product-art { width: 40%; height: auto; min-height: 220px; flex: none; }
   .product-art .art { height: auto; max-height: 190px; width: 100%; }
+  .product-art--photo img { height: 190px; }
 }
 @media (min-width: 760px) {
   .product-note { border-radius: 999px; }
@@ -555,6 +573,101 @@ p { text-wrap: pretty; }
 @media (min-width: 920px) {
   .product-grid { grid-template-columns: repeat(3, 1fr); max-width: none; gap: 1.5rem; }
   .product-art { height: 210px; }
+  .product-art--photo { height: 240px; }
+  .product-art--photo img { height: 200px; }
+}
+
+/* ==========================================================
+   Faixa Revendedora Liquigás
+   ========================================================== */
+.lqg {
+  --lqg: #00704D; /* mesmo verde do fundo do logotipo Liquigás */
+  background: linear-gradient(var(--c-cream) 50%, #fff 50%);
+}
+.lqg-grid {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  overflow: hidden;
+  overflow: clip; /* recorta sem permitir rolagem interna */
+  padding: 2rem 1.4rem 2.25rem;
+  border-radius: 28px;
+  background:
+    radial-gradient(90% 70% at 15% 30%, rgba(255, 255, 255, 0.14), transparent 60%),
+    var(--lqg);
+  color: #fff;
+  box-shadow: 0 40px 60px -40px rgba(0, 64, 40, 0.7);
+}
+.lqg-grid::after {
+  /* arco decorativo */
+  content: '';
+  position: absolute;
+  right: -120px;
+  bottom: -160px;
+  width: 360px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+.lqg-media {
+  position: relative;
+  width: min(100%, 340px);
+  margin-inline: auto;
+}
+.lqg-media::before {
+  content: '';
+  position: absolute;
+  inset: 12% 4% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06) 70%, transparent);
+}
+.lqg-media img { position: relative; width: 100%; filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.25)); }
+.lqg-copy { position: relative; z-index: 1; }
+.lqg-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+.lqg-logo img { width: 140px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 10px 20px -12px rgba(0, 0, 0, 0.5); }
+.lqg-logo span { padding-left: 0.75rem; border-left: 1px solid rgba(255, 255, 255, 0.35); }
+.lqg h2 {
+  font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.lqg-text { margin-top: 0.85rem; color: rgba(255, 255, 255, 0.86); max-width: 34rem; }
+.lqg-points { display: grid; gap: 0.6rem; margin: 1.4rem 0 1.75rem; }
+.lqg-points li { display: flex; align-items: center; gap: 0.7rem; font-weight: 600; }
+.lqg-points .icon {
+  flex: none;
+  width: 32px; height: 32px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FF8931; /* laranja da chama Liquigás */
+}
+.lqg .btn { width: 100%; }
+
+@media (min-width: 560px) {
+  .lqg .btn { width: auto; }
+}
+@media (min-width: 860px) {
+  .lqg-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem 3.5rem 3rem 2.5rem;
+    border-radius: 36px;
+  }
+  .lqg-media { width: 100%; max-width: 420px; }
 }
 
 /* ==========================================================

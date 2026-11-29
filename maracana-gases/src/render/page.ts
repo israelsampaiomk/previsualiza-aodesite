@@ -9,6 +9,7 @@ import { Header } from '../components/Header';
 import { Hero } from '../components/Hero';
 import { Products } from '../components/Products';
 import { Units } from '../components/Units';
+import { Liquigas } from '../components/Liquigas';
 import { Differentials } from '../components/Differentials';
 import { Social } from '../components/Social';
 import { Footer } from '../components/Footer';
@@ -43,6 +44,7 @@ ${Header()}
 <main id="conteudo">
   ${Hero()}
   ${Products()}
+  ${Liquigas()}
   ${Units()}
   ${Differentials()}
   ${Social()}
