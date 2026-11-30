@@ -10,7 +10,7 @@ export const Footer = (): string => `
       <img src="${business.logo.src}" alt="${esc(business.logo.alt)}" width="76" height="76" loading="lazy" />
       <p class="footer-name">${esc(business.name)}</p>
       <p class="footer-tag">${esc(business.tagline)}</p>
-      <p class="footer-about">Gás e água com atendimento próximo em ${esc(business.region)}.</p>
+      <p class="footer-about">${esc(business.description)}</p>
       <ul class="footer-social">
         ${business.social
           .map(
@@ -40,7 +40,7 @@ export const Footer = (): string => `
             (u) => `
         <li>
           <strong>${esc(u.name)}</strong>
-          <span>${esc(u.street)}, ${esc(u.neighborhood)}, ${esc(u.city)} — ${esc(u.state)}</span>
+          <address>${esc(u.street)}, ${esc(u.neighborhood)}, ${esc(u.city)} — ${esc(u.state)}</address>
           <span class="footer-phones">${u.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.display)}</a>`).join('')}</span>
         </li>`,
           )

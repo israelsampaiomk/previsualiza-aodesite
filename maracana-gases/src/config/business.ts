@@ -17,6 +17,27 @@ export type Phone = {
   display: string;
   /** Número completo para o link tel: (com +55) */
   tel: string;
+  /**
+   * `false` = número ainda não confirmado pelo proprietário.
+   * Continua aparecendo no card, mas fica fora dos dados estruturados
+   * (JSON-LD) e não ganha novos links.
+   */
+  confirmed?: boolean;
+};
+
+/** Link mostrado abaixo de uma resposta do FAQ */
+export type FaqLink =
+  | { kind: 'whatsapp'; unit: string; label: string }
+  | { kind: 'map'; unit: string; label: string }
+  | { kind: 'picker'; label: string; product?: string }
+  | { kind: 'anchor'; href: string; label: string };
+
+export type Faq = {
+  id: string;
+  question: string;
+  /** Parágrafos da resposta (texto puro; também vai para o JSON-LD) */
+  answer: string[];
+  links?: FaqLink[];
 };
 
 export type Hours = {
@@ -65,14 +86,29 @@ export const business = {
   tagline: 'Revendedora Liquigás',
   region: 'Cariacica e Vila Velha — ES',
 
+  /**
+   * Descrição institucional. Usada no rodapé e nos dados estruturados
+   * (Schema.org), para o Google e as ferramentas de IA entenderem a empresa.
+   */
+  description:
+    'A Maracanã Gases é revendedora Liquigás e comercializa gás GLP (botijão P13 e cilindro P45) e água mineral. Tem três unidades no Espírito Santo: Maracanã, em Cariacica, e Praia das Gaivotas e Aribiri, em Vila Velha. Os pedidos são feitos pelo WhatsApp de cada unidade.',
+
   /** Site de demonstração: mantém a página fora do Google até aprovação */
   demo: true,
 
   seo: {
-    title: 'Maracanã Gases | Gás e Água em Cariacica e Vila Velha',
+    /**
+     * Endereço do site, sem barra no final. Usado no canonical, Open Graph,
+     * sitemap.xml, robots.txt e JSON-LD.
+     * HOJE: endereço de DEMONSTRAÇÃO na Vercel (não é o domínio definitivo).
+     * Quando o domínio oficial for aprovado, troque aqui e mude `demo` para false.
+     */
+    siteUrl: 'https://maracana-gases.vercel.app',
+    title: 'Maracanã Gases | Revenda Liquigás em Cariacica e Vila Velha',
     description:
-      'Conheça a Maracanã Gases. Encontre nossas unidades em Cariacica e Vila Velha e faça seu pedido diretamente pelo WhatsApp.',
-    ogImage: '/img/og-maracana-gases.jpg',
+      'Revendedora Liquigás no Maracanã (Cariacica), na Praia das Gaivotas e no Aribiri (Vila Velha). Gás de cozinha P13, gás P45 e água mineral: peça pelo WhatsApp.',
+    ogImage: { src: '/img/og-maracana-gases.jpg', width: 1200, height: 630 },
+    ogImageAlt: 'Ilustração de entregador da Maracanã Gases em uma moto com galões de água e botijão de gás',
   },
 
   logo: {
@@ -126,10 +162,10 @@ export const business = {
       id: 'botijao-p13',
       name: 'Gás de cozinha P13',
       description:
-        'O botijão de 13 kg, o mais usado nas casas. Chame a unidade e peça a troca do seu botijão vazio ou a compra de um novo.',
+        'O botijão de gás de cozinha (GLP) de 13 kg, o mais usado nas casas. Chame a unidade e peça a troca do seu botijão vazio ou a compra de um novo.',
       image: {
         src: '/img/produto-botijao-p13.webp',
-        alt: 'Botijão de gás P13 Liquigás',
+        alt: 'Botijão de gás de cozinha P13, de 13 kg, da Liquigás',
         width: 129,
         height: 181,
       },
@@ -142,10 +178,10 @@ export const business = {
       id: 'botijao-p45',
       name: 'Gás P45',
       description:
-        'O cilindro de 45 kg, para quem usa mais gás: comércios, restaurantes, condomínios e casas com maior consumo.',
+        'O cilindro de gás GLP de 45 kg, para quem usa mais gás: comércios, restaurantes, condomínios e casas com maior consumo.',
       image: {
         src: '/img/produto-botijao-p45.webp',
-        alt: 'Cilindro de gás P45',
+        alt: 'Cilindro de gás P45, de 45 kg, prateado',
         width: 115,
         height: 361,
       },
@@ -161,7 +197,7 @@ export const business = {
         'Galão de água mineral para casa ou empresa. Marcas e tamanhos conforme a disponibilidade de cada unidade.',
       image: {
         src: '/img/produto-agua-mineral.webp',
-        alt: 'Galão de água mineral azul',
+        alt: 'Galão de água mineral de plástico azul com tampa',
         width: 279,
         height: 496,
       },
@@ -250,7 +286,7 @@ export const business = {
       phones: [
         { display: '(27) 99577-4545', tel: '+5527995774545' },
         // Segundo número: só ligação, sem botão de WhatsApp até confirmação.
-        { display: '(27) 9995-5747', tel: '+552799955747' },
+        { display: '(27) 9995-5747', tel: '+552799955747', confirmed: false },
       ],
       whatsapp: '5527995774545',
       whatsappMessage: 'Olá! Gostaria de fazer um pedido na unidade Aribiri, em Vila Velha.',
@@ -292,10 +328,10 @@ export const business = {
 
   /** Faixa "Revendedora Liquigás" (imagens fornecidas pelo cliente) */
   liquigas: {
-    logo: { src: '/img/logo-liquigas.webp', alt: 'Liquigás', width: 360, height: 110 },
+    logo: { src: '/img/logo-liquigas.webp', alt: 'Logotipo da Liquigás', width: 360, height: 110 },
     image: {
       src: '/img/revendedora-liquigas.webp',
-      alt: 'Entregador de uniforme ao lado de botijões Liquigás de vários tamanhos',
+      alt: 'Entregador com uniforme e boné da Liquigás ao lado de botijões de gás de vários tamanhos',
       width: 462,
       height: 435,
     },
@@ -304,10 +340,95 @@ export const business = {
     points: ['Botijão P13 para a sua casa', 'Cilindro P45 para quem usa mais gás', 'Água mineral para casa ou empresa'],
   },
 
+  /**
+   * Perguntas frequentes (seção "Dúvidas" e JSON-LD FAQPage).
+   * Só informações oficiais: sem preços, horários, formas de pagamento,
+   * prazos ou áreas de entrega.
+   */
+  faq: [
+    {
+      id: 'como-pedir',
+      question: 'Como pedir gás na Maracanã Gases?',
+      answer: [
+        'Escolha uma das três unidades e toque em "Pedir pelo WhatsApp". A conversa abre com uma mensagem pronta para a unidade escolhida.',
+        'Você também pode tocar no botão verde do WhatsApp, no canto da tela, e escolher entre Maracanã (Cariacica), Gaivotas (Vila Velha) e Aribiri (Vila Velha).',
+      ],
+      links: [{ kind: 'picker', label: 'Escolher unidade no WhatsApp' }],
+    },
+    {
+      id: 'produtos',
+      question: 'Quais produtos a Maracanã Gases comercializa?',
+      answer: [
+        'A Maracanã Gases é revendedora Liquigás e comercializa gás GLP no botijão de cozinha P13 (13 kg) e no cilindro P45 (45 kg), além de água mineral.',
+        'Para outros produtos, pergunte à unidade pelo WhatsApp.',
+      ],
+      links: [{ kind: 'anchor', href: '#produtos', label: 'Ver produtos' }],
+    },
+    {
+      id: 'unidade-maracana',
+      question: 'Onde fica a unidade Maracanã, em Cariacica?',
+      answer: [
+        'A unidade Maracanã fica na Av. Alice Coutinho, nº 1815, bairro Maracanã, Cariacica — ES. Atende pelo WhatsApp (27) 99915-3434 e pelo telefone (27) 3336-6052.',
+      ],
+      links: [
+        { kind: 'whatsapp', unit: 'maracana', label: 'WhatsApp da unidade Maracanã' },
+        { kind: 'map', unit: 'maracana', label: 'Ver no mapa' },
+      ],
+    },
+    {
+      id: 'unidade-gaivotas',
+      question: 'Onde fica a unidade Gaivotas, em Vila Velha?',
+      answer: [
+        'A unidade Gaivotas fica na Rua Trinta e Sete, nº 15, Praia das Gaivotas, Vila Velha — ES. Atende pelo WhatsApp (27) 97400-1090.',
+      ],
+      links: [
+        { kind: 'whatsapp', unit: 'gaivotas', label: 'WhatsApp da unidade Gaivotas' },
+        { kind: 'map', unit: 'gaivotas', label: 'Ver no mapa' },
+      ],
+    },
+    {
+      id: 'unidade-aribiri',
+      question: 'Onde fica a unidade Aribiri, em Vila Velha?',
+      answer: [
+        'A unidade Aribiri fica na Av. Jerônimo Monteiro, nº 2528, Aribiri, Vila Velha — ES. Atende pelo WhatsApp (27) 99577-4545.',
+      ],
+      links: [
+        { kind: 'whatsapp', unit: 'aribiri', label: 'WhatsApp da unidade Aribiri' },
+        { kind: 'map', unit: 'aribiri', label: 'Ver no mapa' },
+      ],
+    },
+    {
+      id: 'escolher-unidade',
+      question: 'Como escolher a unidade para fazer meu pedido?',
+      answer: [
+        'Escolha a unidade que for mais prática para você: Maracanã, em Cariacica, ou Gaivotas e Aribiri, em Vila Velha. Cada uma tem o seu próprio WhatsApp.',
+        'Se tiver dúvida, chame qualquer uma das unidades pelo WhatsApp e pergunte.',
+      ],
+      links: [{ kind: 'anchor', href: '#unidades', label: 'Ver as três unidades' }],
+    },
+    {
+      id: 'botijao-p13',
+      question: 'A Maracanã Gases trabalha com botijão P13?',
+      answer: [
+        'Sim. A Maracanã Gases comercializa o botijão de gás de cozinha P13, de 13 kg, da Liquigás. Fale com a unidade pelo WhatsApp para pedir a troca do botijão vazio ou a compra de um novo.',
+      ],
+      links: [{ kind: 'picker', label: 'Pedir P13 pelo WhatsApp', product: 'gás de cozinha P13' }],
+    },
+    {
+      id: 'cilindro-p45',
+      question: 'A Maracanã Gases comercializa cilindro P45?',
+      answer: [
+        'Sim. A Maracanã Gases comercializa o cilindro de gás P45, de 45 kg, indicado para quem usa mais gás. Fale com a unidade escolhida pelo WhatsApp para fazer o pedido.',
+      ],
+      links: [{ kind: 'picker', label: 'Pedir P45 pelo WhatsApp', product: 'gás P45' }],
+    },
+  ] satisfies Faq[],
+
   nav: [
     { label: 'Produtos', href: '#produtos' },
     { label: 'Unidades', href: '#unidades' },
     { label: 'Diferenciais', href: '#diferenciais' },
+    { label: 'Dúvidas', href: '#perguntas' },
     { label: 'Contato', href: '#contato' },
   ],
 };

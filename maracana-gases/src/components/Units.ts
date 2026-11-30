@@ -29,8 +29,8 @@ export const UnitCard = (unit: Unit, index: number): string => {
     <div>
       <dt>${icon('pin')}<span class="sr-only">Endereço</span></dt>
       <dd>
-        ${esc(unit.street)}<br />${esc(unit.neighborhood)}, ${esc(unit.city)} — ${esc(unit.state)}
-        <a class="unit-map" href="${mapsLink(unit)}" ${ext}>Ver no mapa ${icon('external')}</a>
+        <address>${esc(unit.street)}<br />${esc(unit.neighborhood)}, ${esc(unit.city)} — ${esc(unit.state)}</address>
+        <a class="unit-map" href="${mapsLink(unit)}" ${ext} aria-label="Ver a unidade ${esc(unit.shortName)} no mapa (abre em nova aba)">Ver no mapa ${icon('external')}</a>
       </dd>
     </div>
     <div>
@@ -69,7 +69,7 @@ export const Units = (): string => `
       id: 'unidades-title',
       eyebrow: 'Nossas unidades',
       title: 'Encontre a unidade mais próxima de você',
-      lead: 'São três endereços em Cariacica e Vila Velha. Cada unidade atende pelo seu próprio WhatsApp.',
+      lead: 'São três revendas de gás: no bairro Maracanã, em Cariacica, e na Praia das Gaivotas e no Aribiri, em Vila Velha. Cada unidade atende pelo seu próprio WhatsApp.',
     })}
     <div class="unit-grid">
       ${business.units.map((u, i) => UnitCard(u, i)).join('')}

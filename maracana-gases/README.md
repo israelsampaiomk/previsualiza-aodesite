@@ -22,7 +22,25 @@ Site de uma página da **Maracanã Gases** (revendedora Liquigás), com três un
 | Imagens | `public/img/` |
 | Faixa "Revendedora Liquigás" (texto, logotipo, imagem) | `liquigas` em `src/config/business.ts` e `src/components/Liquigas.ts` |
 
-Itens com `confirmed: false` no arquivo de configuração **não aparecem** no site até serem confirmados.
+Itens com `confirmed: false` no arquivo de configuração **não aparecem** no site até serem confirmados. Telefones com `confirmed: false` aparecem no card, mas ficam fora dos dados estruturados.
+
+## SEO, AEO e GEO
+
+| O quê | Onde |
+|---|---|
+| Title, description, imagem de compartilhamento, endereço do site | `seo` em `src/config/business.ts` |
+| Meta tags (canonical, robots, Open Graph, Twitter) | `renderHead()` em `src/render/page.ts` |
+| Dados estruturados Schema.org (JSON-LD): Organization, 3 LocalBusiness, WebSite, WebPage, FAQPage | `src/render/schema.ts` (gerado a partir de `business.ts`) |
+| Perguntas frequentes (seção "Dúvidas" + FAQPage) | `faq` em `src/config/business.ts` |
+| `robots.txt` e `sitemap.xml` | gerados no build pelo `vite.config.ts` |
+
+### Quando o domínio definitivo for aprovado
+
+1. Em `src/config/business.ts`, troque `seo.siteUrl` pelo domínio oficial (ex.: `https://www.dominio.com.br`, sem barra no final).
+2. Mude `demo: true` para `demo: false`. Isso troca o `noindex` por `index, follow` e tira o aviso de demonstração do rodapé.
+3. Publique. Canonical, Open Graph, sitemap, robots e JSON-LD passam a usar o novo domínio sozinhos.
+4. No Google Search Console, cadastre o domínio e envie `/sitemap.xml`.
+5. Recomendado: um Perfil da Empresa no Google para **cada** unidade, com o mesmo nome, endereço e telefone do site.
 
 ## Como rodar
 
@@ -56,4 +74,4 @@ Não é preciso variável de ambiente, banco de dados nem volume.
 - **Entrega.** A ilustração mostra uma entrega, mas o texto não promete entrega, prazo nem área de atendimento.
 - **Fotos.** As fotos dos produtos e a imagem do entregador com os botijões foram enviadas pelo cliente. A foto do P13 é pequena (129 px) e mostra a marca antiga "Liquigás Petrobras"; uma foto maior com a marca atual deixaria o card mais nítido. Só existe foto real da fachada da Maracanã (Cariacica); fotos da Gaivotas e da Aribiri melhorariam o site.
 - **Uso da marca Liquigás.** O logotipo e a imagem do entregador da Liquigás aparecem no selo da primeira dobra e na faixa "Gás Liquigás nas três unidades". Antes de virar o site oficial, confirmar que a revenda pode usar esse material (normalmente vem do kit de comunicação da distribuidora).
-- O site não traz preços, promoções, avaliações nem anos de experiência.
+- O site não traz preços, promoções, avaliações nem anos de experiência. O FAQ e o JSON-LD também não trazem horários, formas de pagamento, prazos, áreas de entrega nem coordenadas.

@@ -13,7 +13,7 @@ export const Products = (): string => {
       id: 'produtos-title',
       eyebrow: 'O que oferecemos',
       title: 'Nossos produtos',
-      lead: 'Escolha o produto e a unidade: a conversa no WhatsApp já começa com o seu pedido.',
+      lead: 'Gás de cozinha, gás P45 e água mineral em Cariacica e Vila Velha. Escolha o produto e a unidade: a conversa no WhatsApp já começa com o seu pedido.',
     })}
     <div class="product-grid">
       ${products
