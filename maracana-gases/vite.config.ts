@@ -6,9 +6,10 @@ import { business } from './src/config/business';
 const site = business.seo.siteUrl;
 const robotsTxt = () =>
   [
-    business.demo
-      ? '# Versão de demonstração: a página tem <meta name="robots" content="noindex">.\n# O rastreamento fica liberado para os buscadores conseguirem ler essa instrução.'
-      : '# Maracanã Gases',
+    `# ${business.name}`,
+    ...(business.seo.indexing
+      ? []
+      : ['# Indexação desligada (meta robots "noindex") até o domínio oficial ser definido em SITE_URL.']),
     'User-agent: *',
     'Allow: /',
     '',

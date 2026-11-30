@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Site de demonstração da Maracanã Gases (revendedora Liquigás) — Cariacica e Vila Velha/ES",
+  "description": "Site da Maracanã Gases (revendedora Liquigás) — Cariacica e Vila Velha/ES",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

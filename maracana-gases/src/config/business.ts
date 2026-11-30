@@ -81,6 +81,23 @@ export type Product = {
   confirmed: boolean;
 };
 
+/**
+ * ------------------------------------------------------------
+ *  ENDEREÇO DO SITE E INDEXAÇÃO (definidos na hora do build)
+ * ------------------------------------------------------------
+ *  SITE_URL       Domínio oficial, ex.: https://www.seudominio.com.br
+ *                 Sem ele, o site usa o endereço atual (CURRENT_URL).
+ *  SITE_INDEXING  "true" ou "false". Padrão: liberada quando SITE_URL
+ *                 está definido; bloqueada (noindex) no endereço atual,
+ *                 para o Google não guardar um endereço provisório.
+ *  Canonical, Open Graph, sitemap.xml, robots.txt e JSON-LD usam
+ *  esse endereço automaticamente. Nada mais precisa ser editado.
+ */
+const CURRENT_URL = 'https://maracana-gases.vercel.app';
+const buildEnv = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
+const officialUrl = (buildEnv.SITE_URL ?? '').trim().replace(/\/+$/, '');
+const indexing = buildEnv.SITE_INDEXING ? buildEnv.SITE_INDEXING === 'true' : officialUrl !== '';
+
 export const business = {
   name: 'Maracanã Gases',
   tagline: 'Revendedora Liquigás',
@@ -93,17 +110,11 @@ export const business = {
   description:
     'A Maracanã Gases é revendedora Liquigás e comercializa gás GLP (botijão P13 e cilindro P45) e água mineral. Tem três unidades no Espírito Santo: Maracanã, em Cariacica, e Praia das Gaivotas e Aribiri, em Vila Velha. Os pedidos são feitos pelo WhatsApp de cada unidade.',
 
-  /** Site de demonstração: mantém a página fora do Google até aprovação */
-  demo: true,
-
   seo: {
-    /**
-     * Endereço do site, sem barra no final. Usado no canonical, Open Graph,
-     * sitemap.xml, robots.txt e JSON-LD.
-     * HOJE: endereço de DEMONSTRAÇÃO na Vercel (não é o domínio definitivo).
-     * Quando o domínio oficial for aprovado, troque aqui e mude `demo` para false.
-     */
-    siteUrl: 'https://maracana-gases.vercel.app',
+    /** Endereço do site, sem barra no final (ver SITE_URL acima) */
+    siteUrl: officialUrl || CURRENT_URL,
+    /** Se os buscadores podem indexar a página (ver SITE_INDEXING acima) */
+    indexing,
     title: 'Maracanã Gases | Revenda Liquigás em Cariacica e Vila Velha',
     description:
       'Revendedora Liquigás no Maracanã (Cariacica), na Praia das Gaivotas e no Aribiri (Vila Velha). Gás de cozinha P13, gás P45 e água mineral: peça pelo WhatsApp.',

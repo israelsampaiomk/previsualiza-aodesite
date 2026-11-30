@@ -52,6 +52,5 @@ export const Footer = (): string => `
   <div class="container footer-bottom">
     <p>© ${new Date().getFullYear()} ${esc(business.name)}. Todos os direitos reservados.</p>
     <p>${esc(business.name)} é revendedora Liquigás. A marca Liquigás pertence à sua titular.</p>
-    ${business.demo ? '<p class="footer-demo">Versão de demonstração — conteúdo em revisão.</p>' : ''}
   </div>
 </footer>`;

@@ -30,9 +30,9 @@ export const renderHead = (): string => {
     <title>${esc(seo.title)}</title>
     <meta name="description" content="${esc(seo.description)}" />
     ${
-      business.demo
-        ? '<!-- Versão de demonstração: fora do Google até a aprovação (mude demo: false em business.ts) --><meta name="robots" content="noindex, nofollow" />'
-        : '<meta name="robots" content="index, follow, max-image-preview:large" />'
+      seo.indexing
+        ? '<meta name="robots" content="index, follow, max-image-preview:large" />'
+        : '<meta name="robots" content="noindex, follow" />'
     }
     <link rel="canonical" href="${pageUrl}" />
     <meta name="application-name" content="${esc(business.name)}" />
